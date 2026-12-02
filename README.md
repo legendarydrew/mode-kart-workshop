@@ -1,8 +1,16 @@
 # MODE Kart Workshop
 
-A React, TypeScript, and Three.js configurator for the MODE Kart LDraw model.
-Choose a palette for each kart component, rotate and zoom the 3D preview, then
-download the current selections as a versioned JSON configuration.
+*Customise your own MODE Kart in the browser!*
+
+This is a side project for SilentMode's *MODE Kart* concept, where users can customise his kart model with their choice of colours.
+
+The idea behind this project is threefold:
+
+- to raise awareness of the MODE Kart project, which SilentMode hopes will turn into an actual game;
+- to build an entire fleet of MODE Karts as actual models;
+- to potentially raise money.
+
+The project was initially built using Github Copilot to save time, and later refined by human. The interface was built using React and TypeScript, with Three.js providing the display of the kart model.
 
 ## Run locally
 
