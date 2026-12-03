@@ -227,9 +227,16 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   padding: 0 18px;
   color: var(--muted);
   font-size: 10px;
+}
+
+.current-view-angle {
+  font-family: var(--mono);
+  font-size: 9px;
+  white-space: nowrap;
 }
 
 .preview-footer b {
@@ -299,6 +306,22 @@
   font-weight: 400;
 }
 
+.group-view-button {
+  padding: 4px 7px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.group-view-button:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
 .swatches {
   display: flex;
   flex-wrap: wrap;
@@ -339,6 +362,7 @@
 }
 
 .swatch:focus-visible,
+.group-view-button:focus-visible,
 .reset-button:focus-visible,
 .download-button:focus-visible {
   outline: 2px solid var(--accent);
@@ -516,6 +540,17 @@
 
   .viewer-surface {
     min-height: 260px;
+  }
+
+  .preview-footer {
+    gap: 4px;
+    padding: 0 10px;
+    font-size: 8px;
+  }
+
+  .current-view-angle,
+  .model-credit {
+    font-size: 7px;
   }
 
   .controls {

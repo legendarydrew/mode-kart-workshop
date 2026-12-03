@@ -5,10 +5,17 @@ export interface PartColour {
   hex: string;
 }
 
+/** Azimuth and elevation of a group-focused camera view, in degrees. */
+export interface GroupViewAngle {
+  azimuth: number;
+  elevation: number;
+}
+
 export interface PartGroup {
   id: string;
   label: string;
   isPremium: boolean;
+  viewAngle: GroupViewAngle;
   colours?: {
     default: number;
     free: number[];
@@ -81,96 +88,112 @@ export const PROPOSED_GROUPS: PartGroup[] = [
     id: "body",
     label: "Body",
     isPremium: true,
+    viewAngle: { azimuth: 35, elevation: 22 },
     colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
   },
   {
     id: "connector",
     label: "Connector",
     isPremium: true,
+    viewAngle: { azimuth: 90, elevation: 25 },
     colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
   },
   {
     id: "exhausts",
     label: "Exhausts",
     isPremium: false,
+    viewAngle: { azimuth: 150, elevation: 15 },
     colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
   },
   {
     id: "seat",
     label: "Seat",
     isPremium: true,
+    viewAngle: { azimuth: -35, elevation: 45 },
     colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
   },
   {
     id: "hood-centre",
     label: "Hood (centre)",
     isPremium: false,
+    viewAngle: { azimuth: 0, elevation: 40 },
     colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
   },
   {
     id: "hood-sides",
     label: "Hood (sides)",
     isPremium: false,
+    viewAngle: { azimuth: 90, elevation: 30 },
     colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
   },
   {
     id: "engine",
     label: "Engine",
     isPremium: true,
+    viewAngle: { azimuth: 150, elevation: 35 },
     colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
   },
   {
     id: "pistons",
     label: "Pistons",
     isPremium: false,
+    viewAngle: { azimuth: 180, elevation: 20 },
     colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
   },
   {
     id: "controls",
     label: "Controls",
     isPremium: true,
+    viewAngle: { azimuth: 35, elevation: 55 },
     colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
   },
   {
     id: "panels-inner",
     label: "Panels (inner)",
     isPremium: false,
+    viewAngle: { azimuth: 180, elevation: 30 },
     colours: { default: 2, free: [0, 1, 2, 4, 5, 6], premium: [3] },
   },
   {
     id: "panels-outer",
     label: "Panels (outer)",
     isPremium: false,
+    viewAngle: { azimuth: 0, elevation: 30 },
     colours: { default: 1, free: [0, 1, 2, 4, 5, 6], premium: [3] },
   },
   {
     id: "bumper-base",
     label: "Bumper (base)",
     isPremium: false,
+    viewAngle: { azimuth: 180, elevation: 15 },
     colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
   },
   {
     id: "bumper-centre",
     label: "Bumper (centre)",
     isPremium: false,
+    viewAngle: { azimuth: 180, elevation: 30 },
     colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
   },
   {
     id: "bumper-sides",
     label: "Bumper (sides)",
     isPremium: false,
+    viewAngle: { azimuth: -90, elevation: 20 },
     colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
   },
   {
     id: "wheels",
     label: "Wheels",
     isPremium: false,
+    viewAngle: { azimuth: 90, elevation: 5 },
     colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
   },
   {
     id: "tyres",
     label: "Tyres",
     isPremium: true,
+    viewAngle: { azimuth: 0, elevation: 5 },
     colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
   },
 ];
