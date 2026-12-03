@@ -7,12 +7,16 @@ import {
   getColour,
   PROPOSED_GROUPS,
   type ColorSelections,
+  type GroupViewAngle,
 } from './workshop/config'
 import KartViewer from './workshop/KartViewer.jsx'
 
 function App() {
   const [selections, setSelections] =
     useState<ColorSelections>(DEFAULT_SELECTIONS)
+  const [viewAngle, setViewAngle] = useState<GroupViewAngle | null>(null)
+  const [currentViewAngle, setCurrentViewAngle] =
+    useState<GroupViewAngle | null>(null)
 
   const selectColor = (groupId: keyof ColorSelections, colorId: number) => {
     setSelections((current) => ({ ...current, [groupId]: colorId }))
@@ -57,9 +61,17 @@ function App() {
               INTERACTIVE 3D
             </span>
           </div>
-          <KartViewer selections={selections} />
+          <KartViewer
+            selections={selections}
+            viewAngle={viewAngle}
+            onViewAngleChange={setCurrentViewAngle}
+          />
           <div className="preview-footer">
             <span>Drag to rotate <b>·</b> Scroll to zoom</span>
+            <span className="current-view-angle">
+              Azimuth {currentViewAngle?.azimuth ?? '—'}° · Elevation{' '}
+              {currentViewAngle?.elevation ?? '—'}°
+            </span>
             <span className="model-credit">54-PIECE MODEL</span>
           </div>
         </div>
@@ -92,9 +104,15 @@ function App() {
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <span>{group.label}</span>
-                    <span className="selected-color">
-                      {selectedColor?.name}
-                    </span>
+                    <span className="selected-color">{selectedColor?.name}</span>
+                    <button
+                      className="group-view-button"
+                      type="button"
+                      aria-label={`View ${group.label} parts in model`}
+                      onClick={() => setViewAngle({ ...group.viewAngle })}
+                    >
+                      View
+                    </button>
                   </legend>
                   <div className="swatches">
                     {group.colours?.free.map((id) => {

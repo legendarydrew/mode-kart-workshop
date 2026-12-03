@@ -17,6 +17,63 @@ import { LDrawLoader } from "three/addons/loaders/LDrawLoader.js";
 import { LDrawConditionalLineMaterial } from "three/addons/materials/LDrawConditionalLineMaterial.js";
 import { getGroupColorHex, PROPOSED_GROUPS } from "./config";
 
+const viewTransitionDuration = 750;
+
+function getViewPosition(camera, controls, viewAngle) {
+  const offset = camera.position.clone().sub(controls.target);
+  const distance = offset.length();
+  offset.setFromSphericalCoords(
+    distance,
+    ((90 - viewAngle.elevation) * Math.PI) / 180,
+    (viewAngle.azimuth * Math.PI) / 180,
+  );
+  return controls.target.clone().add(offset);
+}
+
+function rotateToView(camera, controls, viewAngle, transitionRef) {
+  const destination = getViewPosition(camera, controls, viewAngle);
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    transitionRef.current = null;
+    camera.position.copy(destination);
+    controls.update();
+    return;
+  }
+
+  transitionRef.current = {
+    from: camera.position.clone(),
+    to: destination,
+    startTime: performance.now(),
+  };
+}
+
+function updateViewTransition(camera, transitionRef, now) {
+  const transition = transitionRef.current;
+  if (!transition) {
+    return;
+  }
+
+  const progress = Math.min((now - transition.startTime) / viewTransitionDuration, 1);
+  const easedProgress = progress * progress * (3 - 2 * progress);
+  camera.position.lerpVectors(transition.from, transition.to, easedProgress);
+
+  if (progress === 1) {
+    transitionRef.current = null;
+  }
+}
+
+function getCurrentViewAngle(camera, controls) {
+  const x = camera.position.x - controls.target.x;
+  const y = camera.position.y - controls.target.y;
+  const z = camera.position.z - controls.target.z;
+
+  return {
+    azimuth: Math.round((Math.atan2(x, z) * 180) / Math.PI),
+    elevation: Math.round(
+      (Math.atan2(y, Math.hypot(x, z)) * 180) / Math.PI,
+    ),
+  };
+}
+
 const ldrawLibraryBase =
   "https://raw.githubusercontent.com/gkjohnson/ldraw-parts-library/master/complete/ldraw/";
 
@@ -89,10 +146,15 @@ function disposeModel(model) {
   });
 }
 
-function KartViewer({ selections }) {
+function KartViewer({ selections, viewAngle, onViewAngleChange }) {
   const hostRef = useRef(null);
   const colorApplierRef = useRef(null);
   const selectionsRef = useRef(selections);
+  const viewAngleRef = useRef(viewAngle);
+  const onViewAngleChangeRef = useRef(onViewAngleChange);
+  const controlsRef = useRef(null);
+  const cameraRef = useRef(null);
+  const viewTransitionRef = useRef(null);
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [loadState, setLoadState] = useState({
     status: "loading",
@@ -104,12 +166,29 @@ function KartViewer({ selections }) {
   }, [selections]);
 
   useEffect(() => {
+    viewAngleRef.current = viewAngle;
+    if (viewAngle && cameraRef.current && controlsRef.current) {
+      rotateToView(
+        cameraRef.current,
+        controlsRef.current,
+        viewAngle,
+        viewTransitionRef,
+      );
+    }
+  }, [viewAngle]);
+
+  useEffect(() => {
+    onViewAngleChangeRef.current = onViewAngleChange;
+  }, [onViewAngleChange]);
+
+  useEffect(() => {
     const host = hostRef.current;
     if (!host) {
       return undefined;
     }
 
     let active = true;
+    let viewerReady = false;
     let model = null;
     let renderer;
     let controls;
@@ -118,6 +197,7 @@ function KartViewer({ selections }) {
     scene.background = new Color("#111820");
 
     const camera = new PerspectiveCamera(38, 1, 0.1, 4000);
+    cameraRef.current = camera;
     const ambientLight = new AmbientLight("#ffffff", 2.1);
     const keyLight = new DirectionalLight("#ffffff", 3.2);
     keyLight.position.set(170, 230, 160);
@@ -144,11 +224,16 @@ function KartViewer({ selections }) {
     host.appendChild(renderer.domElement);
 
     controls = new OrbitControls(camera, renderer.domElement);
+    controlsRef.current = controls;
     controls.enableDamping = true;
     controls.dampingFactor = 0.075;
     controls.minDistance = 70;
     controls.maxDistance = 620;
     controls.enablePan = false;
+    const stopViewTransition = () => {
+      viewTransitionRef.current = null;
+    };
+    controls.addEventListener("start", stopViewTransition);
 
     const resize = () => {
       if (!host.clientWidth || !host.clientHeight) return;
@@ -159,8 +244,22 @@ function KartViewer({ selections }) {
     resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(host);
     resize();
+    let lastReportedViewAngle = null;
     renderer.setAnimationLoop(() => {
+      const now = performance.now();
+      updateViewTransition(camera, viewTransitionRef, now);
       controls.update();
+      if (viewerReady) {
+        const currentViewAngle = getCurrentViewAngle(camera, controls);
+        if (
+          !lastReportedViewAngle ||
+          currentViewAngle.azimuth !== lastReportedViewAngle.azimuth ||
+          currentViewAngle.elevation !== lastReportedViewAngle.elevation
+        ) {
+          lastReportedViewAngle = currentViewAngle;
+          onViewAngleChangeRef.current(currentViewAngle);
+        }
+      }
       renderer.render(scene, camera);
     });
 
@@ -200,6 +299,15 @@ function KartViewer({ selections }) {
         controls.minDistance = largestDimension * 0.48;
         controls.maxDistance = largestDimension * 4.5;
         controls.update();
+        if (viewAngleRef.current) {
+          rotateToView(
+            camera,
+            controls,
+            viewAngleRef.current,
+            viewTransitionRef,
+          );
+        }
+        viewerReady = true;
 
         colorApplierRef.current = createColorApplier(model);
         colorApplierRef.current(selectionsRef.current);
@@ -220,6 +328,9 @@ function KartViewer({ selections }) {
     return () => {
       active = false;
       colorApplierRef.current = null;
+      viewTransitionRef.current = null;
+      controlsRef.current = null;
+      cameraRef.current = null;
       resizeObserver.disconnect();
       controls.dispose();
       renderer.setAnimationLoop(null);
