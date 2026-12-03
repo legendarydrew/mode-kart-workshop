@@ -17,8 +17,8 @@ describe('configuration payload', () => {
   it('exports the selected colours with a schema version and model name', () => {
     const selections: ColorSelections = {
       ...DEFAULT_SELECTIONS,
-      bodywork: 'blue',
-      wheels: 'silver',
+      body: 3,
+      wheels: 7,
     }
 
     expect(createConfigurationPayload(selections)).toEqual({
@@ -37,14 +37,14 @@ describe('configuration payload', () => {
   it('rejects unknown color selections instead of exporting a fallback', () => {
     const invalidSelections = {
       ...DEFAULT_SELECTIONS,
-      bodywork: 'not-a-color',
+      body: -99,
     } as ColorSelections
 
     expect(() => createConfigurationPayload(invalidSelections)).toThrow(
-      'Unknown colour selection for "bodywork".',
+      'Unknown colour selection for "body".',
     )
     expect(() => getGroupColorHex('bodywork', invalidSelections)).toThrow(
-      'Unknown colour selection for "bodywork".',
+      'Unknown colour selection for "body".',
     )
   })
 
