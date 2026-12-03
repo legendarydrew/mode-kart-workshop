@@ -2,6 +2,7 @@ export interface PartColour {
   id: number;
   name: string;
   isAlt: boolean;
+  hex: string;
 }
 
 export interface PartGroup {
@@ -17,152 +18,183 @@ export interface PartGroup {
 
 export const COLOUR_LIST: PartColour[] = [
   // As found on https://www.brickwith.com/en/about/help/article/gobricks-color-guide
-  { name: "Dark Red", isAlt: false },
-  { name: "Red", isAlt: false },
-  { name: "Coral", isAlt: false },
-  { name: "Magenta", isAlt: false },
-  { name: "Dark Pink", isAlt: false },
-  { name: "Bright Pink", isAlt: false },
-  { name: "Light Pink", isAlt: false },
-  { name: "Dark Brown", isAlt: false },
-  { name: "Reddish Brown", isAlt: false },
-  { name: "Dark Orange", isAlt: false },
-  { name: "Medium Nougat", isAlt: false },
-  { name: "Nougat", isAlt: false },
-  { name: "Orange", isAlt: false },
-  { name: "Bright Light Orange", isAlt: false },
-  { name: "Yellow", isAlt: false },
-  { name: "Bright Light Yellow", isAlt: false },
-  { name: "Light Yellow", isAlt: false },
-  { name: "Egg White", isAlt: true },
-  { name: "Light Nougat", isAlt: false },
-  { name: "Tan", isAlt: false },
-  { name: "Dark Tan", isAlt: false },
-  { name: "Army Green", isAlt: false },
-  { name: "Dark Green", isAlt: false },
-  { name: "Olive Green", isAlt: false },
-  { name: "Green", isAlt: false },
-  { name: "Bright Green", isAlt: false },
-  { name: "Lime", isAlt: false },
-  { name: "Yellowish Green", isAlt: false },
-  { name: "Light Aqua", isAlt: false },
-  { name: "Sand Green", isAlt: false },
-  { name: "Medium Azure", isAlt: false },
-  { name: "Dark Turquoise", isAlt: false },
-  { name: "Dark Blue", isAlt: false },
-  { name: "Blue", isAlt: false },
-  { name: "Dark Azure", isAlt: false },
-  { name: "Bright Light Blue", isAlt: false },
-  { name: "Medium Blue", isAlt: false },
-  { name: "Sand Blue", isAlt: false },
-  { name: "Medium Lilac", isAlt: false },
-  { name: "Medium Lavender", isAlt: false },
-  { name: "Lavender", isAlt: false },
-  { name: "Pink Purple", isAlt: true },
-  { name: "Light Slate Gray", isAlt: true },
-  { name: "Black", isAlt: false },
-  { name: "Dark Bluish Gray", isAlt: false },
-  { name: "Light Bluish Gray", isAlt: false },
-  { name: "Pale Gray", isAlt: true },
-  { name: "White", isAlt: false },
-  { name: "Pearl Gold", isAlt: false },
-  { name: "Bright Pearl Gold", isAlt: true },
-  { name: "Pearl Silver", isAlt: false },
+  { id: 0, name: "Black", isAlt: false, hex: "#323232" },
+  { id: 1, name: "Dark Bluish Gray", isAlt: false, hex: "#6C706E" },
+  { id: 2, name: "Light Bluish Gray", isAlt: false, hex: "#B3B6B6" },
+  { id: 3, name: "Light Slate Gray", isAlt: true, hex: "#BFC5DA" },
+  { id: 4, name: "White", isAlt: false, hex: "#ECE7E2" },
+  { id: 5, name: "Dark Red", isAlt: false, hex: "#821F24" },
+  { id: 6, name: "Red", isAlt: false, hex: "#DD282C" },
+  { id: 7, name: "Coral", isAlt: false, hex: "#FE6868" },
+  { id: 8, name: "Magenta", isAlt: false, hex: "#BD3E73" },
+  { id: 9, name: "Dark Pink", isAlt: false, hex: "#EA6CAA" },
+  { id: 10, name: "Bright Pink", isAlt: false, hex: "#F6ADD2" },
+  { id: 11, name: "Light Pink", isAlt: false, hex: "#EFC9CE" },
+  // { name: "Dark Brown", isAlt: false },
+  // { name: "Reddish Brown", isAlt: false },
+  // { name: "Dark Orange", isAlt: false },
+  // { name: "Medium Nougat", isAlt: false },
+  // { name: "Nougat", isAlt: false },
+  // { name: "Orange", isAlt: false },
+  // { name: "Bright Light Orange", isAlt: false },
+  // { name: "Yellow", isAlt: false },
+  // { name: "Bright Light Yellow", isAlt: false },
+  // { name: "Light Yellow", isAlt: false },
+  // { name: "Egg White", isAlt: true },
+  // { name: "Light Nougat", isAlt: false },
+  // { name: "Tan", isAlt: false },
+  // { name: "Dark Tan", isAlt: false },
+  // { name: "Army Green", isAlt: false },
+  // { name: "Dark Green", isAlt: false },
+  // { name: "Olive Green", isAlt: false },
+  // { name: "Green", isAlt: false },
+  // { name: "Bright Green", isAlt: false },
+  // { name: "Lime", isAlt: false },
+  // { name: "Yellowish Green", isAlt: false },
+  // { name: "Light Aqua", isAlt: false },
+  // { name: "Sand Green", isAlt: false },
+  // { name: "Medium Azure", isAlt: false },
+  // { name: "Dark Turquoise", isAlt: false },
+  // { name: "Dark Blue", isAlt: false },
+  // { name: "Blue", isAlt: false },
+  // { name: "Dark Azure", isAlt: false },
+  // { name: "Bright Light Blue", isAlt: false },
+  // { name: "Medium Blue", isAlt: false },
+  // { name: "Sand Blue", isAlt: false },
+  // { name: "Medium Lilac", isAlt: false },
+  // { name: "Medium Lavender", isAlt: false },
+  // { name: "Lavender", isAlt: false },
+  // { name: "Pink Purple", isAlt: true },
+  // { name: "Pearl Gold", isAlt: false },
+  // { name: "Bright Pearl Gold", isAlt: true },
+  // { name: "Pearl Silver", isAlt: false },
 ];
 
-const PROPOSED_GROUPS: PartGroup[] = [
-  { id: "tyres", label: "Tyres", isPremium: true },
-  { id: "wheels-front", label: "Wheels (front)", isPremium: false },
-  { id: "wheels-back", label: "Wheels (back)", isPremium: false },
-  { id: "controls", label: "Controls", isPremium: true },
-  { id: "pistons", label: "Pistons", isPremium: false },
-  { id: "exhausts", label: "Exhausts", isPremium: false },
-  { id: "body", label: "Body", isPremium: true },
-  { id: "bumper-base", label: "Bumper (base)", isPremium: false },
-  { id: "bumper-sides", label: "Bumper (sides)", isPremium: false },
-  { id: "bumper-centre", label: "Bumper (centre)", isPremium: false },
-  { id: "hood-sides", label: "Hood (sides)", isPremium: false },
-  { id: "hood-centre", label: "Hood (centre)", isPremium: false },
-  { id: "seat", label: "Seat", isPremium: true },
-  { id: "panels-inner", label: "Panels (inner)", isPremium: false },
-  { id: "panels-outer", label: "Panels (outer)", isPremium: false },
-];
-
-export const COLOR_GROUPS = [
+/**
+ * Copilot determined the parts of the kart solely by the part IDs, which was quite amazing.
+ * I determined that we could instead use steps to group elements.
+ * The LDraw file should then be structured so that steps represent groups of parts to recolour.
+ * "Premium" groups should use the model's default part colours.
+ */
+export const PROPOSED_GROUPS: PartGroup[] = [
   {
-    id: "bodywork",
-    label: "Body panels",
-    partFiles: [
-      "11477.dat",
-      "29119.dat",
-      "29120.dat",
-      "3070b.dat",
-      "63864.dat",
-      "85861.dat",
-    ],
-    colors: [
-      { id: "red", name: "Racing red", hex: "#D74B45" },
-      { id: "blue", name: "Electric blue", hex: "#3478D4" },
-      { id: "yellow", name: "Sunburst", hex: "#F2C94C" },
-      { id: "green", name: "Lime green", hex: "#79A94A" },
-      { id: "white", name: "Ice white", hex: "#E8E8DF" },
-    ],
+    id: "body",
+    label: "Body",
+    isPremium: true,
+    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
   },
   {
-    id: "wheels",
-    label: "Wheels",
-    partFiles: ["30027b.dat", "30028.dat"],
-    colors: [
-      { id: "charcoal", name: "Carbon", hex: "#272B30" },
-      { id: "silver", name: "Brushed silver", hex: "#B9C1C9" },
-      { id: "red", name: "Racing red", hex: "#D74B45" },
-      { id: "blue", name: "Electric blue", hex: "#3478D4" },
-    ],
+    id: "connector",
+    label: "Connector",
+    isPremium: true,
+    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+  },
+  {
+    id: "exhausts",
+    label: "Exhausts",
+    isPremium: false,
+    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
   },
   {
     id: "seat",
     label: "Seat",
-    partFiles: ["23950.dat"],
-    colors: [
-      { id: "charcoal", name: "Charcoal", hex: "#343A40" },
-      { id: "cognac", name: "Cognac", hex: "#A96842" },
-      { id: "red", name: "Racing red", hex: "#D74B45" },
-      { id: "navy", name: "Deep navy", hex: "#314A70" },
-    ],
+    isPremium: true,
+    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
   },
   {
-    id: "steering",
-    label: "Steering & handle",
-    partFiles: ["handle", "30031.dat", "15712.dat"],
-    colors: [
-      { id: "graphite", name: "Graphite", hex: "#3E454B" },
-      { id: "silver", name: "Brushed silver", hex: "#B9C1C9" },
-      { id: "red", name: "Racing red", hex: "#D74B45" },
-      { id: "blue", name: "Electric blue", hex: "#3478D4" },
-    ],
+    id: "hood-centre",
+    label: "Hood (centre)",
+    isPremium: false,
+    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
   },
   {
-    id: "frame",
-    label: "Frame & details",
-    partFiles: [],
-    colors: [
-      { id: "graphite", name: "Graphite", hex: "#42494F" },
-      { id: "slate", name: "Cool slate", hex: "#76838E" },
-      { id: "yellow", name: "Sunburst", hex: "#F2C94C" },
-      { id: "white", name: "Ice white", hex: "#E8E8DF" },
-    ],
+    id: "hood-sides",
+    label: "Hood (sides)",
+    isPremium: false,
+    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
   },
-] as const;
+  {
+    id: "engine",
+    label: "Engine",
+    isPremium: true,
+    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+  },
+  {
+    id: "pistons",
+    label: "Pistons",
+    isPremium: false,
+    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+  },
+  {
+    id: "controls",
+    label: "Controls",
+    isPremium: true,
+    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+  },
+  {
+    id: "panels-inner",
+    label: "Panels (inner)",
+    isPremium: false,
+    colours: { default: 2, free: [0, 1, 2, 4, 5, 6], premium: [3] },
+  },
+  {
+    id: "panels-outer",
+    label: "Panels (outer)",
+    isPremium: false,
+    colours: { default: 1, free: [0, 1, 2, 4, 5, 6], premium: [3] },
+  },
+  {
+    id: "bumper-base",
+    label: "Bumper (base)",
+    isPremium: false,
+    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+  },
+  {
+    id: "bumper-centre",
+    label: "Bumper (centre)",
+    isPremium: false,
+    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+  },
+  {
+    id: "bumper-sides",
+    label: "Bumper (sides)",
+    isPremium: false,
+    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+  },
+  {
+    id: "wheels",
+    label: "Wheels",
+    isPremium: false,
+    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+  },
+  {
+    id: "tyres",
+    label: "Tyres",
+    isPremium: true,
+    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+  },
+];
 
-export type ColorGroupId = (typeof COLOR_GROUPS)[number]["id"];
-export type ColorSelections = Record<ColorGroupId, string>;
+export type ColorGroupId = (typeof PROPOSED_GROUPS)[number]["id"];
+export type ColorSelections = Record<ColorGroupId, number | null>;
 
 export const DEFAULT_SELECTIONS: ColorSelections = {
-  bodywork: "red",
-  wheels: "charcoal",
-  seat: "charcoal",
-  steering: "graphite",
-  frame: "graphite",
+  body: 1,
+  connector: 0,
+  exhausts: 4,
+  seat: 0,
+  "hood-centre": 2,
+  "hood-sides": 1,
+  engine: 0,
+  pistons: 2,
+  controls: 2,
+  "panels-inner": 2,
+  "panels-outer": 1,
+  "bumper-base": 2,
+  "bumper-centre": 2,
+  "bumper-sides": 1,
+  wheels: 4,
+  tyres: 0,
 };
 
 export interface ColorConfigurationPayload {
@@ -171,43 +203,47 @@ export interface ColorConfigurationPayload {
   colors: Record<ColorGroupId, { name: string; hex: string }>;
 }
 
+export function getColour(colourId: number): PartColour | undefined {
+  return COLOUR_LIST.find((v) => v.id === colourId);
+}
+
 export function getGroupColorHex(
   groupId: ColorGroupId,
   selections: ColorSelections,
 ): string {
-  const group = COLOR_GROUPS.find((candidate) => candidate.id === groupId);
-  const color = group?.colors.find(
-    (candidate) => candidate.id === selections[groupId],
-  );
-  if (!color) {
+  const selectedColour: number | null = selections[groupId];
+  if (selectedColour === null) {
+    return "";
+  }
+
+  // TODO check if the colour is in the group's lists of valid colours.
+  const colour = getColour(selectedColour);
+  if (!colour) {
     throw new Error(`Unknown colour selection for "${groupId}".`);
   }
-  return color.hex;
+  return colour.hex;
 }
 
 export function createConfigurationPayload(
   selections: ColorSelections,
 ): ColorConfigurationPayload {
   const getSelectedColor = (groupId: ColorGroupId) => {
-    const group = COLOR_GROUPS.find((candidate) => candidate.id === groupId);
-    const color = group?.colors.find(
-      (candidate) => candidate.id === selections[groupId],
-    );
-    if (!color) {
+    const selectedColour =
+      selections[groupId] !== null ? COLOUR_LIST[selections[groupId]] : null;
+    if (selectedColour === null) {
       throw new Error(`Unknown colour selection for "${groupId}".`);
     }
-    return { name: color.name, hex: color.hex };
+
+    return { name: selectedColour.name, hex: selectedColour.hex };
   };
 
   return {
     schemaVersion: 1,
     model: "MODE Kart",
     colors: {
-      bodywork: getSelectedColor("bodywork"),
       wheels: getSelectedColor("wheels"),
+      tyres: getSelectedColor("tyres"),
       seat: getSelectedColor("seat"),
-      steering: getSelectedColor("steering"),
-      frame: getSelectedColor("frame"),
     },
   };
 }

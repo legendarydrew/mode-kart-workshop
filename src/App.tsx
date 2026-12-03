@@ -1,9 +1,11 @@
 import { useState, type CSSProperties } from 'react'
 import './App.css'
 import {
-  COLOR_GROUPS,
+  COLOUR_LIST,
   DEFAULT_SELECTIONS,
   downloadConfiguration,
+  getColour,
+  PROPOSED_GROUPS,
   type ColorSelections,
 } from './workshop/config'
 import KartViewer from './workshop/KartViewer.jsx'
@@ -12,7 +14,7 @@ function App() {
   const [selections, setSelections] =
     useState<ColorSelections>(DEFAULT_SELECTIONS)
 
-  const selectColor = (groupId: keyof ColorSelections, colorId: string) => {
+  const selectColor = (groupId: keyof ColorSelections, colorId: number) => {
     setSelections((current) => ({ ...current, [groupId]: colorId }))
   }
 
@@ -78,10 +80,10 @@ function App() {
           </div>
 
           <div className="color-groups">
-            {COLOR_GROUPS.map((group, index) => {
-              const selectedColor = group.colors.find(
-                (color) => color.id === selections[group.id],
-              )
+            {PROPOSED_GROUPS.map((group, index) => {
+              const selectedColor = COLOUR_LIST.find(
+                (v) => v.id === selections[group.id],
+              );
 
               return (
                 <fieldset className="color-group" key={group.id}>
@@ -95,20 +97,23 @@ function App() {
                     </span>
                   </legend>
                   <div className="swatches">
-                    {group.colors.map((color) => (
+                    {group.colours?.free.map((id) => {
+                      const colour = getColour(id)!;
+                      return (
                       <button
-                        key={color.id}
-                        aria-label={`${group.label}: ${color.name}`}
-                        aria-pressed={selections[group.id] === color.id}
+                        key={id}
+                        aria-label={`${group.label}: ${colour.name}`}
+                        aria-pressed={selections[group.id] === colour.id}
                         className="swatch"
-                        style={{ '--swatch-color': color.hex } as CSSProperties}
-                        title={color.name}
+                        style={{ '--swatch-color': colour.hex } as CSSProperties}
+                        title={colour.name}
                         type="button"
-                        onClick={() => selectColor(group.id, color.id)}
+                        onClick={() => selectColor(group.id, colour.id)}
                       >
                         <span className="swatch-check" aria-hidden="true">✓</span>
                       </button>
-                    ))}
+                    );
+            })}
                   </div>
                 </fieldset>
               )
