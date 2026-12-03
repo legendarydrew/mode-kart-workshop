@@ -184,6 +184,7 @@ function KartViewer({ selections }) {
         }
 
         model = loadedModel
+        model.rotation.x = Math.PI
         const bounds = new Box3().setFromObject(model)
         const center = bounds.getCenter(new Vector3())
         const size = bounds.getSize(new Vector3())

@@ -1,6 +1,6 @@
 export interface PartColour {
   id: number;
-  name: string,
+  name: string;
   isAlt: boolean;
 }
 
@@ -12,7 +12,7 @@ export interface PartGroup {
     default: number;
     free: number[];
     premium: number[];
-  }
+  };
 }
 
 export const COLOUR_LIST: PartColour[] = [
