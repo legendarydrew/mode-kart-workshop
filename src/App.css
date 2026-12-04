@@ -1,3 +1,5 @@
+@reference './index.css';
+
 .workshop {
   width: min(1440px, 100%);
   min-height: 100vh;
@@ -27,24 +29,16 @@
   width: 34px;
   height: 34px;
   place-items: center;
-  background: var(--accent);
+  background: var(--ink);
   color: white;
   font-size: 19px;
   font-weight: 800;
   letter-spacing: -2px;
-  transform: skew(-8deg);
+  @apply skew-x-(--skew);
 }
 
 .brand-name {
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 1.4px;
-}
-
-.brand-name span {
-  margin-left: 5px;
-  color: var(--muted);
-  font-weight: 500;
+  @apply brand-text text-2xl;
 }
 
 .topbar-note,
@@ -120,9 +114,8 @@
 
 .configurator {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(330px, 0.8fr);
+  grid-template-columns: minmax(0, 1fr) minmax(330px, 1fr);
   align-items: start;
-  gap: 28px;
 }
 
 .preview-column,
@@ -274,6 +267,10 @@
   color: var(--ink);
 }
 
+.color-groups {
+  @apply overflow-y-auto max-h-100;
+}
+
 .color-group {
   min-width: 0;
   margin: 0;
@@ -323,28 +320,20 @@
 }
 
 .swatches {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 13px 0 0 26px;
+  @apply flex flex-wrap gap-2 py-1 ml-4;
 }
 
 .swatch {
-  width: 27px;
-  height: 27px;
-  display: grid;
   place-items: center;
-  padding: 0;
   border: 1px solid rgb(0 0 0 / 12%);
-  border-radius: 50%;
   background: var(--swatch-color);
   color: transparent;
-  cursor: pointer;
   transition: transform 120ms ease, box-shadow 120ms ease;
+  @apply grid size-6 skew-x-(--skew) p-0 cursor-pointer;
 }
 
 .swatch:hover {
-  transform: scale(1.09);
+  @apply scale-110 skew-x-(--skew);
 }
 
 .swatch[aria-pressed='true'] {

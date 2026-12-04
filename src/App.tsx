@@ -27,27 +27,9 @@ function App() {
       <header className="topbar">
         <a className="brand" href="#" aria-label="MODE Kart Workshop home">
           <span className="brand-mark" aria-hidden="true">M</span>
-          <span className="brand-name">MODE<span>KART</span></span>
+          <span className="brand-name">MODE KART</span>
         </a>
-        <div className="topbar-note">
-          <span className="status-dot" aria-hidden="true" />
-          <span>BUILD YOUR OWN</span>
-        </div>
       </header>
-
-      <section className="intro" aria-labelledby="page-title">
-        <div>
-          <p className="eyebrow">THE MODE KART CONFIGURATOR</p>
-          <h1 id="page-title">Make it yours.</h1>
-          <p className="intro-copy">
-            Pick your palette. See your kart come to life.
-          </p>
-        </div>
-        <div className="build-number">
-          <span>MODEL</span>
-          <strong>MK—01</strong>
-        </div>
-      </section>
 
       <section className="configurator" aria-label="Kart configurator">
         <div className="preview-column">
@@ -72,7 +54,6 @@ function App() {
               Azimuth {currentViewAngle?.azimuth ?? '—'}° · Elevation{' '}
               {currentViewAngle?.elevation ?? '—'}°
             </span>
-            <span className="model-credit">54-PIECE MODEL</span>
           </div>
         </div>
 

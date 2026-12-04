@@ -343,9 +343,9 @@ function KartViewer({ selections, viewAngle, onViewAngleChange }) {
     };
   }, [loadAttempt]);
 
-  useEffect(() => {
-    colorApplierRef.current?.(selections);
-  }, [selections]);
+    useEffect(() => {
+      colorApplierRef.current?.(selections);
+    }, [selections]);
 
   return (
     <div className="viewer-surface">
