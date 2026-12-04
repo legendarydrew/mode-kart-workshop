@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'SansLH';
+  src: url('../src/assets/sanslhbolditalic-webfont.woff2');
+  font-display: swap;
+  font-weight: bold;
+  font-style: italic;
+}
+
 :root {
   font-family: Inter, "Segoe UI", Arial, sans-serif;
   font-synthesis: none;
@@ -17,16 +25,23 @@
   --check-color: white;
   --mono: "SFMono-Regular", Consolas, monospace;
 
+  --skew: -10deg;
+
   font-size: 14px;
   font-weight: 400;
 }
 
 @theme {
   --font-sans: Inter, "Segoe UI", Arial, sans-serif;
+  --font-brand: 'SansLH', var(--font-sans);
 
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-soft: var(--soft);
+}
+
+@utility brand-text {
+  @apply font-brand uppercase italic;
 }
 
 * {
