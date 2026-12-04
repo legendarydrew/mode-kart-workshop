@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 :root {
   font-family: Inter, "Segoe UI", Arial, sans-serif;
   font-synthesis: none;
@@ -5,7 +7,7 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --ink: #20201e;
+  --ink: #09090A;
   --muted: #777873;
   --line: #e7e6e1;
   --panel: #fff;
@@ -15,26 +17,28 @@
   --check-color: white;
   --mono: "SFMono-Regular", Consolas, monospace;
 
-  color: var(--ink);
-  background: #fbfaf7;
   font-size: 14px;
   font-weight: 400;
 }
 
+@theme {
+  --font-sans: Inter, "Segoe UI", Arial, sans-serif;
+
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-soft: var(--soft);
+}
+
 * {
-  box-sizing: border-box;
+  @apply box-border;
 }
 
 body {
-  min-width: 320px;
-  min-height: 100vh;
-  margin: 0;
+  @apply m-0 min-w-[320px] min-h-screen;
+  @apply bg-soft text-ink selection:bg-indigo-600/20;
 }
 
 button {
   font-family: inherit;
 }
 
-::selection {
-  background: rgb(198 64 53 / 20%);
-}

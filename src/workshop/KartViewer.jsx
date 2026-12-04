@@ -309,8 +309,8 @@ function KartViewer({ selections, viewAngle, onViewAngleChange }) {
         }
         viewerReady = true;
 
-        colorApplierRef.current = createColorApplier(model);
-        colorApplierRef.current(selectionsRef.current);
+        // colorApplierRef.current = createColorApplier(model);
+        // colorApplierRef.current(selectionsRef.current);
         setLoadState({ status: "ready", message: "Model loaded" });
       } catch (error) {
         if (!active) return;
@@ -343,9 +343,9 @@ function KartViewer({ selections, viewAngle, onViewAngleChange }) {
     };
   }, [loadAttempt]);
 
-  useEffect(() => {
-    colorApplierRef.current?.(selections);
-  }, [selections]);
+    useEffect(() => {
+      colorApplierRef.current?.(selections);
+    }, [selections]);
 
   return (
     <div className="viewer-surface">
