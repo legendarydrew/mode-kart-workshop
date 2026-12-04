@@ -343,12 +343,17 @@
   box-shadow: 0 0 0 2px var(--panel), 0 0 0 3px var(--ink);
 }
 
-.swatch-check {
+.swatch-check,
+.swatch-premium {
   font-size: 12px;
   line-height: 1;
 }
+.swatch-premium {
+  @apply font-semibold;
+}
 
-.swatch[aria-pressed='true'] .swatch-check {
+.swatch[aria-pressed='true'] .swatch-check,
+.swatch-premium {
   color: var(--check-color, white);
   mix-blend-mode: difference;
 }

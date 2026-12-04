@@ -4,6 +4,7 @@ import {
   COLOUR_LIST,
   DEFAULT_SELECTIONS,
   downloadConfiguration,
+  isPremiumColour,
   PROPOSED_GROUPS,
   type ColorSelections,
   type GroupViewAngle,
@@ -23,6 +24,10 @@ function App() {
   ) => {
     setSelections((current) => ({ ...current, [groupId]: colorId }))
   }
+
+  const isSelected = (groupId: string, colourId: number|null): boolean => {
+    return selections[groupId] === colourId;
+  };
 
   return (
     <main className="workshop">
@@ -86,12 +91,12 @@ function App() {
                   </legend>
                   <div className="swatches">
                     {COLOUR_LIST.filter(
-                      ({ id }) => group.colours?.free.includes(id),
+                      ({ id }) => [...group.colours?.free ?? [], ...group.colours?.premium ?? []].includes(id),
                     ).map((colour) => (
                       <button
                         key={colour.id}
                         aria-label={`${group.label}: ${colour.name}`}
-                        aria-pressed={selections[group.id] === colour.id}
+                        aria-pressed={isSelected(group.id, colour.id)}
                         className={
                           colour.id === null
                             ? 'swatch swatch--default'
@@ -102,11 +107,13 @@ function App() {
                             ? ({ '--swatch-color': colour.hex } as CSSProperties)
                             : undefined
                         }
-                        title={colour.name}
+                        title={colour.name + (isPremiumColour(group.id, colour.id) ? " [Premium]" : "")}
                         type="button"
                         onClick={() => selectColor(group.id, colour.id)}
                       >
-                        <span className="swatch-check" aria-hidden="true">✓</span>
+                        {isSelected(group.id, colour.id) ?
+                        (<span className="swatch-check" aria-hidden="true">✓</span>) :
+                        isPremiumColour(group.id, colour.id) && (<span className="swatch-premium">$</span>) }
                       </button>
                     ))}
                   </div>

@@ -231,6 +231,13 @@ export function getColour(colourId: number | null): PartColour | undefined {
   return COLOUR_LIST.find((v) => v.id === colourId);
 }
 
+export function isPremiumColour(groupId: string, colourId: number | null): boolean {
+  if (colourId === null) {
+    return false;
+  }
+  return PROPOSED_GROUPS.find((v) => v.id === groupId)?.colours?.premium.includes(colourId!) ?? false;
+}
+
 export function getGroupColorHex(
   groupId: ColorGroupId,
   selections: ColorSelections,
