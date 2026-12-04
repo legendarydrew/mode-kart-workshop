@@ -17,8 +17,8 @@ export interface PartGroup {
   isPremium: boolean;
   viewAngle: GroupViewAngle;
   colours?: {
-    default: number;
-    free: number[];
+    default: number|null;
+    free: (number|null)[];
     premium: number[];
   };
 }
@@ -90,7 +90,7 @@ export const PROPOSED_GROUPS: PartGroup[] = [
     label: "Body",
     isPremium: true,
     viewAngle: { azimuth: 35, elevation: 20 },
-    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+    colours: { default: null, free: [null, 0, 1, 2, 4], premium: [3] },
   },
   {
     id: "connector",
@@ -139,14 +139,14 @@ export const PROPOSED_GROUPS: PartGroup[] = [
     label: "Pistons",
     isPremium: false,
     viewAngle: { azimuth: 0, elevation: 70 },
-    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+    colours: { default: null, free: [null, 0, 1, 2, 4], premium: [3] },
   },
   {
     id: "controls",
     label: "Controls",
     isPremium: true,
     viewAngle: { azimuth: 0, elevation: 35 },
-    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+    colours: { default: null, free: [null, 0, 1, 2, 4], premium: [3] },
   },
   {
     id: "panels-inner",

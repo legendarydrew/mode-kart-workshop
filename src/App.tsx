@@ -86,8 +86,7 @@ function App() {
                   </legend>
                   <div className="swatches">
                     {COLOUR_LIST.filter(
-                      ({ id }) =>
-                        id === null || group.colours?.free.includes(id),
+                      ({ id }) => group.colours?.free.includes(id),
                     ).map((colour) => (
                       <button
                         key={colour.id}
