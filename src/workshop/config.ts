@@ -1,8 +1,8 @@
 export interface PartColour {
-  id: number;
+  id: number | null;
   name: string;
   isAlt: boolean;
-  hex: string;
+  hex: string | null;
 }
 
 /** Azimuth and elevation of a group-focused camera view, in degrees. */
@@ -17,13 +17,14 @@ export interface PartGroup {
   isPremium: boolean;
   viewAngle: GroupViewAngle;
   colours?: {
-    default: number;
-    free: number[];
+    default: number|null;
+    free: (number|null)[];
     premium: number[];
   };
 }
 
 export const COLOUR_LIST: PartColour[] = [
+  { id: null, name: "Default", isAlt: false, hex: null },
   // As found on https://www.brickwith.com/en/about/help/article/gobricks-color-guide
   { id: 0, name: "Black", isAlt: false, hex: "#323232" },
   { id: 1, name: "Dark Bluish Gray", isAlt: false, hex: "#6C706E" },
@@ -89,7 +90,7 @@ export const PROPOSED_GROUPS: PartGroup[] = [
     label: "Body",
     isPremium: true,
     viewAngle: { azimuth: 35, elevation: 20 },
-    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+    colours: { default: null, free: [null, 0, 1, 2, 4], premium: [3] },
   },
   {
     id: "connector",
@@ -138,14 +139,14 @@ export const PROPOSED_GROUPS: PartGroup[] = [
     label: "Pistons",
     isPremium: false,
     viewAngle: { azimuth: 0, elevation: 70 },
-    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+    colours: { default: null, free: [null, 0, 1, 2, 4], premium: [3] },
   },
   {
     id: "controls",
     label: "Controls",
     isPremium: true,
     viewAngle: { azimuth: 0, elevation: 35 },
-    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+    colours: { default: null, free: [null, 0, 1, 2, 4], premium: [3] },
   },
   {
     id: "panels-inner",
@@ -223,20 +224,20 @@ export const DEFAULT_SELECTIONS: ColorSelections = {
 export interface ColorConfigurationPayload {
   schemaVersion: 1;
   model: "MODE Kart";
-  colors: Record<ColorGroupId, { name: string; hex: string }>;
+  colors: Record<ColorGroupId, { name: string; hex: string | null }>;
 }
 
-export function getColour(colourId: number): PartColour | undefined {
+export function getColour(colourId: number | null): PartColour | undefined {
   return COLOUR_LIST.find((v) => v.id === colourId);
 }
 
 export function getGroupColorHex(
   groupId: ColorGroupId,
   selections: ColorSelections,
-): string {
+): string | null {
   const selectedColour: number | null = selections[groupId];
   if (selectedColour === null) {
-    return "";
+    return null;
   }
 
   // TODO check if the colour is in the group's lists of valid colours.
@@ -251,9 +252,8 @@ export function createConfigurationPayload(
   selections: ColorSelections,
 ): ColorConfigurationPayload {
   const getSelectedColor = (groupId: ColorGroupId) => {
-    const selectedColour =
-      selections[groupId] !== null ? COLOUR_LIST[selections[groupId]] : null;
-    if (selectedColour === null) {
+    const selectedColour = getColour(selections[groupId]);
+    if (!selectedColour) {
       throw new Error(`Unknown colour selection for "${groupId}".`);
     }
 

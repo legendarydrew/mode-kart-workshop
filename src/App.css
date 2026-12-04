@@ -324,12 +324,15 @@
 }
 
 .swatch {
-  place-items: center;
   border: 1px solid rgb(0 0 0 / 12%);
   background: var(--swatch-color);
   color: transparent;
   transition: transform 120ms ease, box-shadow 120ms ease;
-  @apply grid size-6 skew-x-(--skew) p-0 cursor-pointer;
+  @apply grid size-6 skew-x-(--skew) p-0 cursor-pointer place-items-center;
+}
+
+.swatch--default {
+  background: linear-gradient(135deg, #ece7e2 0% 48.5%, #6c706e 48.5% 51.5%, #ece7e2 51.5%);
 }
 
 .swatch:hover {

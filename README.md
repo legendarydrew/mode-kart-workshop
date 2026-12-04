@@ -29,9 +29,11 @@ library is unreachable, the viewer shows an error with a retry option.
 
 Use **Save configuration** to download
 `mode-kart-configuration.json`. The payload includes `schemaVersion`, the model
-name, and the selected name and hex value for each recolourable group. This
-versioned shape is intended for future API integration; the app currently makes
-no API requests and does not persist selections.
+name, and the selected name and hex value for each recolourable group. A
+**Default** selection uses a `null` hex value to indicate that the model's
+original part colours should be retained. This versioned shape is intended for
+future API integration; the app currently makes no API requests and does not
+persist selections.
 
 ## Checks
 

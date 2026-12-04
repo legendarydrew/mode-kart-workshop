@@ -93,6 +93,7 @@ function groupForMesh(mesh) {
 
 function createColorApplier(model) {
   const meshesByGroup = new Map(PROPOSED_GROUPS.map((group) => [group.id, []]));
+  const originalColors = new Map();
 
   model.traverse((object) => {
     if (!(object instanceof Mesh)) {
@@ -108,6 +109,11 @@ function createColorApplier(model) {
     const instanceMaterials = originalMaterials.map((material) =>
       material.clone(),
     );
+    for (const material of instanceMaterials) {
+      if (material instanceof MeshStandardMaterial) {
+        originalColors.set(material, material.color.clone());
+      }
+    }
     object.material = Array.isArray(object.material)
       ? instanceMaterials
       : instanceMaterials[0];
@@ -122,7 +128,11 @@ function createColorApplier(model) {
           : [mesh.material];
         for (const material of materials) {
           if (material instanceof MeshStandardMaterial) {
-            material.color.set(color);
+            if (color === null) {
+              material.color.copy(originalColors.get(material));
+            } else {
+              material.color.set(color);
+            }
             material.needsUpdate = true;
           }
         }

@@ -4,7 +4,6 @@ import {
   COLOUR_LIST,
   DEFAULT_SELECTIONS,
   downloadConfiguration,
-  getColour,
   PROPOSED_GROUPS,
   type ColorSelections,
   type GroupViewAngle,
@@ -18,7 +17,10 @@ function App() {
   const [currentViewAngle, setCurrentViewAngle] =
     useState<GroupViewAngle | null>(null)
 
-  const selectColor = (groupId: keyof ColorSelections, colorId: number) => {
+  const selectColor = (
+    groupId: keyof ColorSelections,
+    colorId: number | null,
+  ) => {
     setSelections((current) => ({ ...current, [groupId]: colorId }))
   }
 
@@ -83,23 +85,30 @@ function App() {
                     </button>
                   </legend>
                   <div className="swatches">
-                    {group.colours?.free.map((id) => {
-                      const colour = getColour(id)!;
-                      return (
+                    {COLOUR_LIST.filter(
+                      ({ id }) => group.colours?.free.includes(id),
+                    ).map((colour) => (
                       <button
-                        key={id}
+                        key={colour.id}
                         aria-label={`${group.label}: ${colour.name}`}
                         aria-pressed={selections[group.id] === colour.id}
-                        className="swatch"
-                        style={{ '--swatch-color': colour.hex } as CSSProperties}
+                        className={
+                          colour.id === null
+                            ? 'swatch swatch--default'
+                            : 'swatch'
+                        }
+                        style={
+                          colour.hex
+                            ? ({ '--swatch-color': colour.hex } as CSSProperties)
+                            : undefined
+                        }
                         title={colour.name}
                         type="button"
                         onClick={() => selectColor(group.id, colour.id)}
                       >
                         <span className="swatch-check" aria-hidden="true">✓</span>
                       </button>
-                    );
-            })}
+                    ))}
                   </div>
                 </fieldset>
               )

@@ -3,7 +3,7 @@ import '@testing-library/jest-dom/vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
-import { downloadConfiguration } from './workshop/config'
+import { DEFAULT_SELECTIONS, downloadConfiguration } from './workshop/config'
 
 vi.mock('./workshop/KartViewer.jsx', () => ({
   default: () => <div data-testid="kart-viewer" />,
@@ -28,28 +28,25 @@ describe('MODE Kart configurator', () => {
 
     expect(screen.getByTestId('kart-viewer')).toBeInTheDocument()
     expect(
-      screen.getByRole('button', { name: 'Body panels: Racing red' }),
+      screen.getByRole('button', { name: 'Body: Dark Bluish Gray' }),
     ).toHaveAttribute('aria-pressed', 'true')
 
     fireEvent.click(
-      screen.getByRole('button', { name: 'Body panels: Electric blue' }),
+      screen.getByRole('button', { name: 'Body: White' }),
     )
     expect(
-      screen.getByRole('button', { name: 'Body panels: Electric blue' }),
+      screen.getByRole('button', { name: 'Body: White' }),
     ).toHaveAttribute('aria-pressed', 'true')
 
     fireEvent.click(screen.getByRole('button', { name: 'Save configuration' }))
     expect(downloadConfiguration).toHaveBeenCalledWith({
-      bodywork: 'blue',
-      wheels: 'charcoal',
-      seat: 'charcoal',
-      steering: 'graphite',
-      frame: 'graphite',
+      ...DEFAULT_SELECTIONS,
+      body: 4,
     })
 
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
     expect(
-      screen.getByRole('button', { name: 'Body panels: Racing red' }),
+      screen.getByRole('button', { name: 'Body: Dark Bluish Gray' }),
     ).toHaveAttribute('aria-pressed', 'true')
   })
 })

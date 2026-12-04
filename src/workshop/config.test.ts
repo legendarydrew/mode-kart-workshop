@@ -14,6 +14,19 @@ afterEach(() => {
 })
 
 describe('configuration payload', () => {
+  it('represents default selections without a shared colour value', () => {
+    const selections: ColorSelections = {
+      ...DEFAULT_SELECTIONS,
+      wheels: null,
+    }
+
+    expect(getGroupColorHex('wheels', selections)).toBeNull()
+    expect(createConfigurationPayload(selections).colors.wheels).toEqual({
+      name: 'Default',
+      hex: null,
+    })
+  })
+
   it('exports the selected colours with a schema version and model name', () => {
     const selections: ColorSelections = {
       ...DEFAULT_SELECTIONS,
@@ -25,11 +38,9 @@ describe('configuration payload', () => {
       schemaVersion: 1,
       model: 'MODE Kart',
       colors: {
-        bodywork: { name: 'Electric blue', hex: '#3478D4' },
-        wheels: { name: 'Brushed silver', hex: '#B9C1C9' },
-        seat: { name: 'Charcoal', hex: '#343A40' },
-        steering: { name: 'Graphite', hex: '#3E454B' },
-        frame: { name: 'Graphite', hex: '#42494F' },
+        wheels: { name: 'Coral', hex: '#FE6868' },
+        tyres: { name: 'Black', hex: '#323232' },
+        seat: { name: 'Black', hex: '#323232' },
       },
     })
   })
@@ -37,14 +48,14 @@ describe('configuration payload', () => {
   it('rejects unknown color selections instead of exporting a fallback', () => {
     const invalidSelections = {
       ...DEFAULT_SELECTIONS,
-      body: -99,
+      wheels: -99,
     } as ColorSelections
 
     expect(() => createConfigurationPayload(invalidSelections)).toThrow(
-      'Unknown colour selection for "body".',
+      'Unknown colour selection for "wheels".',
     )
-    expect(() => getGroupColorHex('bodywork', invalidSelections)).toThrow(
-      'Unknown colour selection for "body".',
+    expect(() => getGroupColorHex('wheels', invalidSelections)).toThrow(
+      'Unknown colour selection for "wheels".',
     )
   })
 
