@@ -33,16 +33,6 @@ function App() {
 
       <section className="configurator" aria-label="Kart configurator">
         <div className="preview-column">
-          <div className="preview-heading">
-            <div>
-              <span className="eyebrow">LIVE PREVIEW</span>
-              <h2>Your MODE Kart</h2>
-            </div>
-            <span className="preview-badge">
-              <span className="status-dot" aria-hidden="true" />
-              INTERACTIVE 3D
-            </span>
-          </div>
           <KartViewer
             selections={selections}
             viewAngle={viewAngle}
@@ -59,10 +49,7 @@ function App() {
 
         <aside className="controls" aria-labelledby="controls-title">
           <div className="controls-heading">
-            <div>
-              <span className="eyebrow">PERSONALIZE</span>
-              <h2 id="controls-title">Choose your colors</h2>
-            </div>
+              <h2 id="controls-title"  className='brand-text'>Choose your colours</h2>
             <button
               className="reset-button"
               type="button"
@@ -84,7 +71,7 @@ function App() {
                     <span className="group-number">
                       {String(index + 1).padStart(2, '0')}
                     </span>
-                    <span>{group.label}</span>
+                    <span className='brand-text'>{group.label}</span>
                     <span className="selected-color">{selectedColor?.name}</span>
                     <button
                       className="group-view-button"
