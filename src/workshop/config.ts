@@ -1,8 +1,8 @@
 export interface PartColour {
-  id: number;
+  id: number | null;
   name: string;
   isAlt: boolean;
-  hex: string;
+  hex: string | null;
 }
 
 /** Azimuth and elevation of a group-focused camera view, in degrees. */
@@ -24,6 +24,7 @@ export interface PartGroup {
 }
 
 export const COLOUR_LIST: PartColour[] = [
+  { id: null, name: "Default", isAlt: false, hex: null },
   // As found on https://www.brickwith.com/en/about/help/article/gobricks-color-guide
   { id: 0, name: "Black", isAlt: false, hex: "#323232" },
   { id: 1, name: "Dark Bluish Gray", isAlt: false, hex: "#6C706E" },
@@ -223,20 +224,20 @@ export const DEFAULT_SELECTIONS: ColorSelections = {
 export interface ColorConfigurationPayload {
   schemaVersion: 1;
   model: "MODE Kart";
-  colors: Record<ColorGroupId, { name: string; hex: string }>;
+  colors: Record<ColorGroupId, { name: string; hex: string | null }>;
 }
 
-export function getColour(colourId: number): PartColour | undefined {
+export function getColour(colourId: number | null): PartColour | undefined {
   return COLOUR_LIST.find((v) => v.id === colourId);
 }
 
 export function getGroupColorHex(
   groupId: ColorGroupId,
   selections: ColorSelections,
-): string {
+): string | null {
   const selectedColour: number | null = selections[groupId];
   if (selectedColour === null) {
-    return "";
+    return null;
   }
 
   // TODO check if the colour is in the group's lists of valid colours.
@@ -251,9 +252,8 @@ export function createConfigurationPayload(
   selections: ColorSelections,
 ): ColorConfigurationPayload {
   const getSelectedColor = (groupId: ColorGroupId) => {
-    const selectedColour =
-      selections[groupId] !== null ? COLOUR_LIST[selections[groupId]] : null;
-    if (selectedColour === null) {
+    const selectedColour = getColour(selections[groupId]);
+    if (!selectedColour) {
       throw new Error(`Unknown colour selection for "${groupId}".`);
     }
 

@@ -332,6 +332,10 @@
   @apply grid size-6 skew-x-(--skew) p-0 cursor-pointer;
 }
 
+.swatch--default {
+  background: linear-gradient(135deg, #dd282c 0 25%, #ece7e2 25% 50%, #6c706e 50% 75%, #b3b6b6 75%);
+}
+
 .swatch:hover {
   @apply scale-110 skew-x-(--skew);
 }

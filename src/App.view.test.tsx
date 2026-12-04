@@ -41,6 +41,20 @@ vi.mock('./workshop/KartViewer.jsx', () => ({
 }))
 
 describe('group viewer controls', () => {
+  it('offers a default colour option for every group', () => {
+    render(<App />)
+
+    expect(
+      screen.getAllByRole('button', { name: /: Default$/ }),
+    ).toHaveLength(PROPOSED_GROUPS.length)
+
+    const bodyDefault = screen.getByRole('button', { name: 'Body: Default' })
+    fireEvent.click(bodyDefault)
+
+    expect(bodyDefault).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByText('Default')).toBeInTheDocument()
+  })
+
   it('provides a view button for each group and applies its configured angle', () => {
     render(<App />)
 
