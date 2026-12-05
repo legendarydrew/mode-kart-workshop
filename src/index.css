@@ -47,10 +47,11 @@
   @apply font-brand uppercase italic;
 }
 
-@utility button {
+.button {
   @apply bg-ink text-white;
-  @apply px-2 py-1 font-semibold font-sans;
+  @apply place-items-center px-8 py-2 font-normal font-brand skew-x-(--skew) uppercase;
   @apply enabled:cursor-pointer;
+  @apply hover:bg-zinc-600;
   @apply transition-colors;
 
   &.border {
@@ -58,8 +59,12 @@
     @apply hover:bg-soft/50;
   }
 
+  &.block {
+    @apply w-full;
+  }
+
   &.small {
-    @apply py-0.5 text-xs;
+    @apply skew-x-0 px-2 py-0.5 text-xs font-sans font-semibold normal-case;
   }
 }
 

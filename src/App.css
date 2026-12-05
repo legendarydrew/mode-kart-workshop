@@ -13,7 +13,6 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--line);
 }
 
 .brand {
@@ -157,12 +156,13 @@
 
 .viewer-surface {
   position: relative;
-  height: min(54vw, 510px);
-  min-height: 340px;
+  aspect-ratio: 4/3;
+  /* height: min(54vw, 510px); */
+  /* min-height: 340px; */
   overflow: hidden;
   background:
     radial-gradient(ellipse at 50% 46%, rgb(37 48 59 / 48%), transparent 58%),
-    #111820;
+    var(--ink);
 }
 
 .viewer-host,
@@ -242,9 +242,16 @@
   letter-spacing: 1px;
 }
 
+.controls {
+  @apply relative h-full;
+
+  .controls-inner {
+    @apply absolute left-0 top-0 flex flex-col size-full overflow-hidden;
+  }
+}
 
 .controls-heading {
-  @apply px-6 py-4 flex items-center-safe justify-between border-b border-(--line);
+  @apply px-6 py-4 flex items-center-safe justify-between border-b border-b-(--line);
 }
 
 .reset-button {
@@ -261,20 +268,21 @@
   color: var(--ink);
 }
 
-.color-groups {
-  @apply overflow-y-auto max-h-100;
+.colour-groups {
+  @apply overflow-y-auto max-h-120;
 }
 
-.color-group {
-  @apply m-0 min-w-0 px-8 pb-4 border-b border-(--line);
+.colour-group {
+  @apply m-0 min-w-0 px-6 pb-4 border-b border-(--line);
   
   legend {
     @apply w-full py-2 px-0 flex gap-3 items-center-safe text-sm text-ink;
   }
-}
 
-.group-number {
-  @apply text-muted font-mono text-xs;
+  .group-number {
+    @apply text-muted font-mono font-semibold text-xs;
+  }
+
 }
 
 .selected-color {
@@ -343,82 +351,8 @@
   outline-offset: 3px;
 }
 
-.export-card {
-  display: grid;
-  grid-template-columns: 35px 1fr;
-  gap: 12px;
-  margin-top: 20px;
-  padding: 15px;
-  background: var(--soft);
-}
-
-.export-icon {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--line);
-  color: var(--ink);
-}
-
-.export-icon svg {
-  width: 17px;
-  height: 17px;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.5;
-}
-
-.export-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  align-self: center;
-}
-
-.export-copy strong {
-  color: var(--ink);
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.export-copy span {
-  color: var(--muted);
-  font-size: 10px;
-}
-
-.download-button {
-  grid-column: 1 / -1;
-  min-height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 13px;
-  border: 0;
-  background: var(--accent);
-  color: white;
-  cursor: pointer;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  transition: background 120ms ease;
-}
-
-.download-button:hover {
-  background: var(--accent-hover);
-}
-
-.download-button span:last-child {
-  font-size: 16px;
-}
-
-.export-note {
-  grid-column: 1 / -1;
-  color: var(--muted);
-  font-size: 8px;
-  letter-spacing: 1.15px;
-  text-align: center;
+.controls-footer {
+  @apply px-6 py-4 flex justify-end;
 }
 
 .page-footer {

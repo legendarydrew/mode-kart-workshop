@@ -56,25 +56,27 @@ function App() {
         </div>
 
         <aside className="controls" aria-labelledby="controls-title">
-          <div className="controls-heading">
-              <h2 id="controls-title"  className='brand-text'>Choose your colours</h2>
-            <button
-              className="reset-button"
-              type="button"
-              onClick={() => setSelections(DEFAULT_SELECTIONS)}
-            >
-              Reset
-            </button>
-          </div>
+          <div className="controls-inner">
 
-          <div className="color-groups">
+            <div className="controls-heading">
+              <h2 id="controls-title" className="brand-text">Choose your colours</h2>
+              <button
+                className="reset-button"
+                type="button"
+                onClick={() => setSelections(DEFAULT_SELECTIONS)}
+              >
+                Reset
+              </button>
+            </div>
+
+          <div className="colour-groups">
             {PROPOSED_GROUPS.map((group, index) => {
               const selectedColor = COLOUR_LIST.find(
                 (v) => v.id === selections[group.id],
               );
 
               return (
-                <fieldset className="color-group" key={group.id}>
+                <fieldset className="colour-group" key={group.id}>
                   <legend>
                     <span className="group-number">
                       {String(index + 1).padStart(2, '0')}
@@ -123,26 +125,18 @@ function App() {
             })}
           </div>
 
-          <div className="export-card">
-            <div className="export-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 16v4h14v-4" />
-              </svg>
-            </div>
-            <div className="export-copy">
-              <strong>Ready to take it further?</strong>
-              <span>Save your build as a configuration file.</span>
-            </div>
+          <div className="controls-footer">
             <button
-              className="download-button"
+              className="button"
               type="button"
               onClick={() => downloadConfiguration(selections)}
             >
-              <span>Save configuration</span>
-              <span aria-hidden="true">↗</span>
+              Save configuration
             </button>
-            <p className="export-note">JSON · VERSIONED FOR FUTURE BUILDS</p>
           </div>
+
+          </div>
+
         </aside>
       </section>
 
