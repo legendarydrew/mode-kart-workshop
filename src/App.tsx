@@ -30,6 +30,17 @@ function App() {
     return selections[groupId] === colourId;
   };
 
+  const randomizeSelections = (): void => {
+    let randomSelection: ColorSelections = {};
+    PROPOSED_GROUPS.forEach((group) => {
+      if (group.colours?.free) {
+        const randomIndex = Math.floor(Math.random() * group.colours?.free.length);
+        randomSelection[group.id] = group.colours?.free[randomIndex];
+      }
+    });
+    setSelections(randomSelection);
+  };
+
   return (
     <main className="workshop">
       <header className="topbar">
@@ -59,9 +70,18 @@ function App() {
           <div className="controls-inner">
 
             <div className="controls-heading">
-              <h2 id="controls-title" className="brand-text">Choose your colours</h2>
+              <h2 id="controls-title">Choose your colours</h2>
+
               <button
-                className="reset-button"
+                className="button small"
+                type="button"
+                onClick={() => randomizeSelections()}
+              >
+                Random
+              </button>
+
+              <button
+                className="button small"
                 type="button"
                 onClick={() => setSelections(DEFAULT_SELECTIONS)}
               >

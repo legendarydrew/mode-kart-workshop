@@ -14,10 +14,8 @@ export interface GroupViewAngle {
 export interface PartGroup {
   id: string;
   label: string;
-  isPremium: boolean;
   viewAngle: GroupViewAngle;
   colours?: {
-    default: number | null;
     free: (number | null)[];
     premium: number[];
   };
@@ -79,120 +77,103 @@ export const COLOUR_LIST: PartColour[] = [
  * Copilot determined the parts of the kart solely by the part IDs, which was quite amazing.
  * I determined that we could instead use steps to group elements.
  * The LDraw file should then be structured so that steps represent groups of parts to recolour.
- * "Premium" groups should use the model's default part colours.
  */
 export const PROPOSED_GROUPS: PartGroup[] = [
   {
     id: "body",
     label: "Body",
-    isPremium: true,
     viewAngle: { azimuth: 35, elevation: 20 },
-    colours: { default: null, free: [null, 0, 1, 2, 4], premium: [3] },
+    colours: { free: [null], premium: [0, 1, 2, 3, 4] },
   },
   {
     id: "connector",
     label: "Connector",
-    isPremium: true,
     viewAngle: { azimuth: -90, elevation: -30 },
-    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+    colours: { free: [0, 1, 2, 4], premium: [3] },
   },
   {
     id: "exhausts",
     label: "Exhausts",
-    isPremium: false,
     viewAngle: { azimuth: -90, elevation: 30 },
-    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+    colours: { free: [0, 1, 2, 4], premium: [3] },
   },
   {
     id: "seat",
     label: "Seat",
-    isPremium: true,
     viewAngle: { azimuth: 0, elevation: 50 },
-    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+    colours: { free: [0, 1, 2, 4], premium: [3] },
   },
   {
     id: "hood-centre",
     label: "Hood (centre)",
-    isPremium: false,
     viewAngle: { azimuth: 90, elevation: 35 },
-    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+    colours: { free: [0, 1, 2, 4], premium: [3] },
   },
   {
     id: "hood-sides",
     label: "Hood (sides)",
-    isPremium: false,
     viewAngle: { azimuth: 90, elevation: 35 },
-    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+    colours: { free: [0, 1, 2, 4], premium: [3] },
   },
   {
     id: "engine",
     label: "Engine",
-    isPremium: true,
     viewAngle: { azimuth: 0, elevation: 70 },
-    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+    colours: { free: [0, 1, 2, 4], premium: [3] },
   },
   {
     id: "pistons",
     label: "Pistons",
-    isPremium: false,
     viewAngle: { azimuth: 0, elevation: 70 },
-    colours: { default: null, free: [null, 0, 1, 2, 4], premium: [3] },
+    colours: { free: [null, 0, 1, 2, 4], premium: [3] },
   },
   {
     id: "controls",
     label: "Controls",
-    isPremium: true,
     viewAngle: { azimuth: 0, elevation: 35 },
-    colours: { default: null, free: [null, 0, 1, 2, 4], premium: [3] },
+    colours: { free: [null, 0, 1, 2, 4], premium: [3] },
   },
   {
     id: "panels-inner",
     label: "Panels (inner)",
-    isPremium: false,
     viewAngle: { azimuth: 90, elevation: 60 },
-    colours: { default: 2, free: [0, 1, 2, 4, 5, 6], premium: [3] },
+    colours: { free: [0, 1, 2, 4, 5, 6], premium: [3] },
   },
   {
     id: "panels-outer",
     label: "Panels (outer)",
-    isPremium: false,
     viewAngle: { azimuth: 90, elevation: 60 },
-    colours: { default: 1, free: [0, 1, 2, 4, 5, 6], premium: [3] },
+    colours: { free: [0, 1, 2, 4, 5, 6], premium: [3] },
   },
   {
     id: "bumper-base",
     label: "Bumper (base)",
-    isPremium: false,
     viewAngle: { azimuth: 90, elevation: 60 },
-    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+    colours: { free: [0, 1, 2, 4], premium: [3] },
   },
   {
     id: "bumper-centre",
     label: "Bumper (centre)",
-    isPremium: false,
     viewAngle: { azimuth: 90, elevation: 60 },
-    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+    colours: { free: [0, 1, 2, 4], premium: [3] },
   },
   {
     id: "bumper-sides",
     label: "Bumper (sides)",
-    isPremium: false,
     viewAngle: { azimuth: 90, elevation: 60 },
-    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+    colours: { free: [0, 1, 2, 4], premium: [3] },
   },
   {
     id: "wheels",
     label: "Wheels",
-    isPremium: false,
     viewAngle: { azimuth: 30, elevation: 30 },
-    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+    colours: { free: [0, 1, 2, 4], premium: [3] },
   },
   {
     id: "tyres",
     label: "Tyres",
-    isPremium: true,
     viewAngle: { azimuth: 30, elevation: 30 },
-    colours: { default: 2, free: [0, 1, 2, 4], premium: [3] },
+    colours: { free: [0, 1, 2, 4], premium: [3] },
   },
 ];
 
@@ -200,7 +181,7 @@ export type ColorGroupId = (typeof PROPOSED_GROUPS)[number]["id"];
 export type ColorSelections = Record<ColorGroupId, number | null>;
 
 export const DEFAULT_SELECTIONS: ColorSelections = {
-  body: 1,
+  body: null,
   connector: 0,
   exhausts: 4,
   seat: 0,

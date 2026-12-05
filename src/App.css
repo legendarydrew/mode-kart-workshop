@@ -251,7 +251,11 @@
 }
 
 .controls-heading {
-  @apply px-6 py-4 flex items-center-safe justify-between border-b border-b-(--line);
+  @apply px-6 py-4 flex gap-2 items-center-safe justify-between border-b border-b-(--line);
+}
+
+#controls-title {
+  @apply grow brand-text;
 }
 
 .reset-button {
