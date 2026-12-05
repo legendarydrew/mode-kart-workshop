@@ -16,13 +16,13 @@
   -moz-osx-font-smoothing: grayscale;
 
   --ink: #09090A;
-  --muted: #777873;
-  --line: #e7e6e1;
+  --muted: #36357c;
+  --line: #c4c4c4;
   --panel: #fff;
-  --soft: #f7f6f2;
+  --soft: #f2f3f2;
   --accent: #c64035;
   --accent-hover: #ad352b;
-  --check-color: white;
+  --check-color: var(--ink);
   --mono: "SFMono-Regular", Consolas, monospace;
 
   --skew: -10deg;
@@ -36,12 +36,36 @@
   --font-brand: 'SansLH', var(--font-sans);
 
   --color-ink: var(--ink);
+  --color-line: var(--line);
   --color-muted: var(--muted);
   --color-soft: var(--soft);
+
+  --text-xs: 0.8rem;
 }
 
 @utility brand-text {
   @apply font-brand uppercase italic;
+}
+
+.button {
+  @apply bg-ink text-white;
+  @apply place-items-center px-8 py-2 font-normal font-brand skew-x-(--skew) uppercase;
+  @apply enabled:cursor-pointer;
+  @apply hover:bg-zinc-600;
+  @apply transition-colors;
+
+  &.border {
+    @apply border border-line bg-soft text-muted;
+    @apply hover:bg-soft/50;
+  }
+
+  &.block {
+    @apply w-full;
+  }
+
+  &.small {
+    @apply skew-x-0 px-2 py-0.5 text-xs font-sans font-semibold normal-case;
+  }
 }
 
 * {
