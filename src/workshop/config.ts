@@ -27,9 +27,9 @@ export const COLOUR_LIST: PartColour[] = [
   { id: null, name: "Default", isAlt: false, hex: null },
   // As found on https://www.brickwith.com/en/about/help/article/gobricks-color-guide
   { id: 0, name: "Black", isAlt: false, hex: "#323232" },
-  { id: 1, name: "Dark Bluish Gray", isAlt: false, hex: "#6C706E" },
-  { id: 2, name: "Light Bluish Gray", isAlt: false, hex: "#B3B6B6" },
-  { id: 3, name: "Light Slate Gray", isAlt: true, hex: "#BFC5DA" },
+  { id: 1, name: "Dark Grey", isAlt: false, hex: "#6C706E" },
+  { id: 2, name: "Light Grey", isAlt: false, hex: "#B3B6B6" },
+  { id: 3, name: "Slate Grey", isAlt: true, hex: "#BFC5DA" },
   { id: 4, name: "White", isAlt: false, hex: "#ECE7E2" },
   { id: 5, name: "Dark Red", isAlt: false, hex: "#821F24" },
   { id: 6, name: "Red", isAlt: false, hex: "#DD282C" },
@@ -292,4 +292,28 @@ export function downloadConfiguration(selections: ColorSelections): void {
   } finally {
     URL.revokeObjectURL(url);
   }
+}
+
+export function getContrastTextColor(hexColor: string): "#000000" | "#ffffff" {
+  if (hexColor.length === 0) {
+    return "#000000";
+  }
+
+  const normalizedHex = hexColor.replace(/^#/, "");
+  const red = Number.parseInt(normalizedHex.slice(0, 2), 16);
+  const green = Number.parseInt(normalizedHex.slice(2, 4), 16);
+  const blue = Number.parseInt(normalizedHex.slice(4, 6), 16);
+  const minimumLuminance = 0.3; // 0.179;
+
+  const toLinearRgb = (channel: number) => {
+    const normalizedChannel = channel / 255;
+    return normalizedChannel <= 0.03928
+      ? normalizedChannel / 12.92
+      : ((normalizedChannel + 0.055) / 1.055) ** 2.4;
+  };
+
+  const luminance =
+    0.2126 * toLinearRgb(red) + 0.7152 * toLinearRgb(green) + 0.0722 * toLinearRgb(blue);
+
+  return luminance > minimumLuminance ? "#000000" : "#ffffff";
 }

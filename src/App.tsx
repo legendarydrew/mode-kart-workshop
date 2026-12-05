@@ -4,6 +4,7 @@ import {
   COLOUR_LIST,
   DEFAULT_SELECTIONS,
   downloadConfiguration,
+  getContrastTextColor,
   isPremiumColour,
   PROPOSED_GROUPS,
   type ColorSelections,
@@ -81,7 +82,7 @@ function App() {
                     <span className='brand-text'>{group.label}</span>
                     <span className="selected-color">{selectedColor?.name}</span>
                     <button
-                      className="group-view-button"
+                      className="button small border"
                       type="button"
                       aria-label={`View ${group.label} parts in model`}
                       onClick={() => setViewAngle({ ...group.viewAngle })}
@@ -104,7 +105,7 @@ function App() {
                         }
                         style={
                           colour.hex
-                            ? ({ '--swatch-color': colour.hex } as CSSProperties)
+                            ? ({ '--swatch-color': colour.hex, '--swatch-check-colour': getContrastTextColor(colour.hex) } as CSSProperties)
                             : undefined
                         }
                         title={colour.name + (isPremiumColour(group.id, colour.id) ? " [Premium]" : "")}
