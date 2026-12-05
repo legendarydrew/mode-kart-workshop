@@ -1,17 +1,11 @@
 # Features to implement
 
 ## Layout
-- Use the MODE Kart fount for the headings.
-- Make the list of part groups scrollable.
 - Describe the project.
 - Adjust the viewer camera.
 - 💻 Display the number of karts created.
 
 ## Part groups
-- Use slanted squares for the swatches (perhaps).
-- Display premium colour swatches with a symbol (A/B test the symbol?).
-- Premium groups should have model default colours as an option.
-- Reset button.
 - Randomise button.
 
 ## Submission
