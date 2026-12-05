@@ -17,8 +17,8 @@ export interface PartGroup {
   isPremium: boolean;
   viewAngle: GroupViewAngle;
   colours?: {
-    default: number|null;
-    free: (number|null)[];
+    default: number | null;
+    free: (number | null)[];
     premium: number[];
   };
 }
@@ -38,44 +38,41 @@ export const COLOUR_LIST: PartColour[] = [
   { id: 9, name: "Dark Pink", isAlt: false, hex: "#EA6CAA" },
   { id: 10, name: "Bright Pink", isAlt: false, hex: "#F6ADD2" },
   { id: 11, name: "Light Pink", isAlt: false, hex: "#EFC9CE" },
-  // { name: "Dark Brown", isAlt: false },
-  // { name: "Reddish Brown", isAlt: false },
-  // { name: "Dark Orange", isAlt: false },
-  // { name: "Medium Nougat", isAlt: false },
-  // { name: "Nougat", isAlt: false },
-  // { name: "Orange", isAlt: false },
-  // { name: "Bright Light Orange", isAlt: false },
-  // { name: "Yellow", isAlt: false },
-  // { name: "Bright Light Yellow", isAlt: false },
-  // { name: "Light Yellow", isAlt: false },
-  // { name: "Egg White", isAlt: true },
-  // { name: "Light Nougat", isAlt: false },
-  // { name: "Tan", isAlt: false },
-  // { name: "Dark Tan", isAlt: false },
-  // { name: "Army Green", isAlt: false },
-  // { name: "Dark Green", isAlt: false },
-  // { name: "Olive Green", isAlt: false },
-  // { name: "Green", isAlt: false },
-  // { name: "Bright Green", isAlt: false },
-  // { name: "Lime", isAlt: false },
-  // { name: "Yellowish Green", isAlt: false },
-  // { name: "Light Aqua", isAlt: false },
-  // { name: "Sand Green", isAlt: false },
-  // { name: "Medium Azure", isAlt: false },
-  // { name: "Dark Turquoise", isAlt: false },
-  // { name: "Dark Blue", isAlt: false },
-  // { name: "Blue", isAlt: false },
-  // { name: "Dark Azure", isAlt: false },
-  // { name: "Bright Light Blue", isAlt: false },
-  // { name: "Medium Blue", isAlt: false },
-  // { name: "Sand Blue", isAlt: false },
-  // { name: "Medium Lilac", isAlt: false },
-  // { name: "Medium Lavender", isAlt: false },
-  // { name: "Lavender", isAlt: false },
-  // { name: "Pink Purple", isAlt: true },
-  // { name: "Pearl Gold", isAlt: false },
-  // { name: "Bright Pearl Gold", isAlt: true },
-  // { name: "Pearl Silver", isAlt: false },
+  { id: 12, name: "Dark Brown", isAlt: false, hex: "#3A201B" },
+  { id: 13, name: "Reddish Brown", isAlt: false, hex: "#783C24" },
+  { id: 14, name: "Dark Orange", isAlt: false, hex: "#B5572D" },
+  { id: 15, name: "Medium Nougat", isAlt: false, hex: "#B27D51" },
+  { id: 16, name: "Nougat", isAlt: false, hex: "#DA8862" },
+  { id: 17, name: "Orange", isAlt: false, hex: "#FF8A35" },
+  { id: 18, name: "Bright Light Orange", isAlt: false, hex: "#FBB032" },
+  { id: 19, name: "Yellow", isAlt: false, hex: "#FCD13F" },
+  { id: 20, name: "Bright Light Yellow", isAlt: false, hex: "#FEE475" },
+  { id: 21, name: "Light Nougat", isAlt: false, hex: "#FED0B1" },
+  { id: 22, name: "Tan", isAlt: false, hex: "#DFCA96" },
+  { id: 23, name: "Dark Tan", isAlt: false, hex: "#9A8669" },
+  { id: 24, name: "Army Green", isAlt: true, hex: "#416336" },
+  { id: 25, name: "Dark Green", isAlt: false, hex: "#215234" },
+  { id: 26, name: "Olive Green", isAlt: false, hex: "#909362" },
+  { id: 27, name: "Green", isAlt: false, hex: "#2E8E46" },
+  { id: 28, name: "Bright Green", isAlt: false, hex: "#2EA74A" },
+  { id: 29, name: "Lime", isAlt: false, hex: "#A4D549" },
+  { id: 30, name: "Yellowish Green", isAlt: false, hex: "#CDED8F" },
+  { id: 31, name: "Light Aqua", isAlt: false, hex: "#CAF0E9" },
+  { id: 32, name: "Sand Green", isAlt: false, hex: "#87B394" },
+  { id: 33, name: "Medium Azure", isAlt: false, hex: "#87B394" },
+  { id: 34, name: "Dark Turquoise", isAlt: false, hex: "#2FA4A1" },
+  { id: 35, name: "Dark Blue", isAlt: false, hex: "#223A6C" },
+  { id: 36, name: "Blue", isAlt: false, hex: "#1E53C0" },
+  { id: 37, name: "Dark Azure", isAlt: false, hex: "#2CA0F9" },
+  { id: 38, name: "Bright Light Blue", isAlt: false, hex: "#93C0FB" },
+  { id: 39, name: "Medium Blue", isAlt: false, hex: "#529CE1" },
+  { id: 40, name: "Sand Blue", isAlt: false, hex: "#6C8FA6" },
+  { id: 41, name: "Dark Purple", isAlt: false, hex: "#5738A9" },
+  { id: 42, name: "Medium Lavender", isAlt: false, hex: "#AE7DDC" },
+  { id: 43, name: "Lavender", isAlt: false, hex: "#B8A3EA" },
+  { id: 44, name: "Pearl Gold", isAlt: false, hex: "#C69349" },
+  { id: 45, name: "Bright Pearl Gold", isAlt: true, hex: "#E1AD43" },
+  { id: 46, name: "Pearl Silver", isAlt: false, hex: "#A6ABB4" },
 ];
 
 /**
@@ -231,11 +228,18 @@ export function getColour(colourId: number | null): PartColour | undefined {
   return COLOUR_LIST.find((v) => v.id === colourId);
 }
 
-export function isPremiumColour(groupId: string, colourId: number | null): boolean {
+export function isPremiumColour(
+  groupId: string,
+  colourId: number | null,
+): boolean {
   if (colourId === null) {
     return false;
   }
-  return PROPOSED_GROUPS.find((v) => v.id === groupId)?.colours?.premium.includes(colourId!) ?? false;
+  return (
+    PROPOSED_GROUPS.find((v) => v.id === groupId)?.colours?.premium.includes(
+      colourId!,
+    ) ?? false
+  );
 }
 
 export function getGroupColorHex(
@@ -303,7 +307,7 @@ export function getContrastTextColor(hexColor: string): "#000000" | "#ffffff" {
   const red = Number.parseInt(normalizedHex.slice(0, 2), 16);
   const green = Number.parseInt(normalizedHex.slice(2, 4), 16);
   const blue = Number.parseInt(normalizedHex.slice(4, 6), 16);
-  const minimumLuminance = 0.3; // 0.179;
+  const minimumLuminance = 0.3;
 
   const toLinearRgb = (channel: number) => {
     const normalizedChannel = channel / 255;
@@ -313,7 +317,9 @@ export function getContrastTextColor(hexColor: string): "#000000" | "#ffffff" {
   };
 
   const luminance =
-    0.2126 * toLinearRgb(red) + 0.7152 * toLinearRgb(green) + 0.0722 * toLinearRgb(blue);
+    0.2126 * toLinearRgb(red) +
+    0.7152 * toLinearRgb(green) +
+    0.0722 * toLinearRgb(blue);
 
   return luminance > minimumLuminance ? "#000000" : "#ffffff";
 }
