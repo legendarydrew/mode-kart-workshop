@@ -151,7 +151,7 @@ function App() {
               type="button"
               onClick={() => downloadConfiguration(selections)}
             >
-              Save configuration
+              <span>Save configuration</span>
             </button>
           </div>
 

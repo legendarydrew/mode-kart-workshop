@@ -54,6 +54,10 @@
   @apply hover:bg-zinc-600;
   @apply transition-colors;
 
+  span {
+    @apply block -skew-x-(--skew)
+  }
+
   &.border {
     @apply border border-line bg-soft text-muted;
     @apply hover:bg-soft/50;
