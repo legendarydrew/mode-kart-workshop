@@ -353,7 +353,7 @@ export const PROPOSED_GROUPS: PartGroup[] = [
     label: "Wheels",
     viewAngle: { azimuth: 30, elevation: 30 },
     colours: {
-      free: [0, 4, 18, 35, 46],
+      free: [0, 2, 4, 6, 13, 17, 18, 19, 22, 27, 29, 35, 39, 46],
       premium: [],
     },
   },

@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "test": "vitest run",
+    "analyse:colours": "node --experimental-strip-types scripts/analyse-colour-availability.ts",
     "preview": "vite preview"
   },
   "dependencies": {
