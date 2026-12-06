@@ -360,12 +360,7 @@
 }
 
 .page-footer {
-  display: flex;
-  justify-content: space-between;
-  padding: 25px 0 30px;
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 1.2px;
+  @apply text-center md:text-right text-xs text-muted py-6;
 }
 
 @media (max-width: 1050px) {

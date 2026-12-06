@@ -161,8 +161,8 @@ function App() {
       </section>
 
       <footer className="page-footer">
-        <span>MODE KART WORKSHOP</span>
-        <span>DESIGNED TO BE BUILT.</span>
+        Copyright &copy; Drew Maughan (SilentMode).<br />
+        Developed by Perfect Zero Labs, built with the help of Copilot.
       </footer>
     </main>
   )
