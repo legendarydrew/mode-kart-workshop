@@ -5,6 +5,10 @@
 - Adjust the viewer camera.
 - 💻 Display the number of karts created.
 
+## Colours
+- Determine which colours to support for each group.
+- Determine which colours for each group are premium.
+
 ## Submission
 - 💻 Use a CAPTCHA for submission.
 - 💻 Prevent duplicate submissions.
