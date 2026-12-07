@@ -25,6 +25,7 @@ export interface GroupColourAvailability {
   availableColours: {
     lego: AvailableColour[];
     gobricks: AvailableColour[];
+    consolidated: number[];
   };
 }
 
@@ -267,25 +268,29 @@ export function analyseColourAvailability(
     }));
     const partNumbers = elements.map((element) => element.elementNumber);
 
-    return {
-      groupId: group.id,
-      groupLabel: group.label,
-      elements,
-      availableColours: {
-        lego: findAvailableColours(
+    const legoColours = findAvailableColours(
           partNumbers,
           legoMatrix,
           "LEGO CSV",
           group.id,
           colours,
-        ),
-        gobricks: findAvailableColours(
+        );
+      const gobricksColours = findAvailableColours(
           partNumbers,
           goBricksMatrix,
           "GoBricks CSV",
           group.id,
           colours,
-        ),
+        );
+      const consolidatedColors = [...new Set([...legoColours.map((v) => v.id), ...gobricksColours.map((v) => v.id)])];
+    return {
+      groupId: group.id,
+      groupLabel: group.label,
+      elements,
+      availableColours: {
+        lego: legoColours,
+        gobricks: gobricksColours,
+        consolidated: consolidatedColors.toSorted()
       },
     };
   });
