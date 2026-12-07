@@ -8,8 +8,6 @@
 - 💻 Display the number of karts created.
 
 ## Colours
-- Determine which colours to support for each group.
-- Determine which colours for each group are premium.
 - Add a toggle button for showing premium colour options.
 
 ## Submission
