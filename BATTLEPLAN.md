@@ -7,9 +7,6 @@
 - Finalise the colour palette.
 - 💻 Display the number of karts created.
 
-## Colours
-- Add a toggle button for showing premium colour options.
-
 ## Submission
 - 💻 Use a CAPTCHA for submission.
 - 💻 Prevent duplicate submissions.
