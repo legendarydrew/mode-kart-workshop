@@ -41,6 +41,7 @@ export const COLOUR_LIST: PartColour[] = [
   { id: 14, name: "Dark Orange", isAlt: false, hex: "#B5572D" },
   { id: 15, name: "Medium Nougat", isAlt: false, hex: "#B27D51" },
   { id: 16, name: "Nougat", isAlt: false, hex: "#DA8862" },
+  { id: 48, name: "Reddish Orange", isAlt: false, hex: "#D95B30" },
   { id: 17, name: "Orange", isAlt: false, hex: "#FF8A35" },
   { id: 18, name: "Bright Light Orange", isAlt: false, hex: "#FBB032" },
   { id: 19, name: "Yellow", isAlt: false, hex: "#FCD13F" },
@@ -65,6 +66,7 @@ export const COLOUR_LIST: PartColour[] = [
   { id: 38, name: "Bright Light Blue", isAlt: false, hex: "#93C0FB" },
   { id: 39, name: "Medium Blue", isAlt: false, hex: "#529CE1" },
   { id: 40, name: "Sand Blue", isAlt: false, hex: "#6C8FA6" },
+  { id: 47, name: "Blue Violet", isAlt: false, hex: "#707DC8" },
   { id: 41, name: "Dark Purple", isAlt: false, hex: "#5738A9" },
   { id: 42, name: "Medium Lavender", isAlt: false, hex: "#AE7DDC" },
   { id: 43, name: "Lavender", isAlt: false, hex: "#B8A3EA" },
@@ -72,12 +74,6 @@ export const COLOUR_LIST: PartColour[] = [
   { id: 45, name: "Bright Pearl Gold", isAlt: true, hex: "#E1AD43" },
   { id: 46, name: "Pearl Silver", isAlt: false, hex: "#A6ABB4" },
 ];
-
-// [
-//   0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
-//   22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
-//   41, 42, 43, 44, 45, 46,
-// ];
 
 /**
  * Copilot determined the parts of the kart solely by the part IDs, which was quite amazing.
@@ -90,57 +86,8 @@ export const PROPOSED_GROUPS: PartGroup[] = [
     label: "Body",
     viewAngle: { azimuth: 35, elevation: 20 },
     colours: {
-      free: [
-        null,
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
-        21,
-        22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
-        30,
-        31,
-        32,
-        33,
-        34,
-        35,
-        36,
-        37,
-        38,
-        39,
-        40,
-        41,
-        42,
-        43,
-        44,
-        45,
-        46,
-      ],
-      premium: [],
+      free: [null],
+      premium: [0, 2],
     },
   },
   {
@@ -148,12 +95,11 @@ export const PROPOSED_GROUPS: PartGroup[] = [
     label: "Connector",
     viewAngle: { azimuth: -90, elevation: -30 },
     colours: {
-      free: [
-        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
-        20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
-        38, 39, 40, 41, 42, 43, 44, 45, 46,
+      free: [0, 2],
+      premium: [
+        1, 10, 11, 12, 13, 14, 15, 16, 17, 19, 22, 23, 25, 26, 27, 28, 30, 32,
+        35, 36, 39, 4, 40, 41, 42, 43, 5, 6, 7, 44, 45, 46,
       ],
-      premium: [],
     },
   },
   {
@@ -161,12 +107,8 @@ export const PROPOSED_GROUPS: PartGroup[] = [
     label: "Exhausts",
     viewAngle: { azimuth: -90, elevation: 30 },
     colours: {
-      free: [
-        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
-        20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
-        38, 39, 40, 41, 42, 43, 44, 45, 46,
-      ],
-      premium: [],
+      free: [2, 4],
+      premium: [0, 1, 5, 6, 9, 13, 17, 19, 21, 22, 23, 25, 27, 29, 30, 44],
     },
   },
   {
@@ -174,12 +116,12 @@ export const PROPOSED_GROUPS: PartGroup[] = [
     label: "Seat",
     viewAngle: { azimuth: 0, elevation: 50 },
     colours: {
-      free: [
-        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
-        20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
-        38, 39, 40, 41, 42, 43, 44, 45, 46,
+      free: [0, 1, 2, 4],
+      premium: [
+        3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
+        41, 42, 43, 44, 45, 46,
       ],
-      premium: [],
     },
   },
   {
@@ -188,11 +130,11 @@ export const PROPOSED_GROUPS: PartGroup[] = [
     viewAngle: { azimuth: 90, elevation: 35 },
     colours: {
       free: [
-        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
-        20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
-        38, 39, 40, 41, 42, 43, 44, 45, 46,
+        0, 1, 10, 12, 13, 14, 15, 16, 17, 18, 19, 2, 20, 21, 22, 23, 26, 27, 28,
+        29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 4, 40, 41, 42, 43, 5, 6, 7,
+        8, 9,
       ],
-      premium: [],
+      premium: [44, 47, 48],
     },
   },
   {
@@ -201,11 +143,11 @@ export const PROPOSED_GROUPS: PartGroup[] = [
     viewAngle: { azimuth: 90, elevation: 35 },
     colours: {
       free: [
-        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
-        20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
-        38, 39, 40, 41, 42, 43, 44, 45, 46,
+        0, 1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 2, 20, 21, 22, 23, 24, 25,
+        26, 27, 28, 29, 3, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 4, 40, 41,
+        42, 43, 5, 6, 7, 8, 9,
       ],
-      premium: [],
+      premium: [44, 45, 46, 47, 48],
     },
   },
   {
@@ -213,12 +155,12 @@ export const PROPOSED_GROUPS: PartGroup[] = [
     label: "Engine",
     viewAngle: { azimuth: 0, elevation: 70 },
     colours: {
-      free: [
-        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
-        20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
-        38, 39, 40, 41, 42, 43, 44, 45, 46,
+      free: [0],
+      premium: [
+        1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 2, 20, 21, 22, 23, 24, 25,
+        26, 27, 28, 29, 3, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 4, 40, 41,
+        42, 43, 5, 6, 7, 8, 9, 44, 45, 46,
       ],
-      premium: [],
     },
   },
   {
@@ -230,14 +172,6 @@ export const PROPOSED_GROUPS: PartGroup[] = [
         null,
         0,
         1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
         10,
         11,
         12,
@@ -248,6 +182,7 @@ export const PROPOSED_GROUPS: PartGroup[] = [
         17,
         18,
         19,
+        2,
         20,
         21,
         22,
@@ -258,6 +193,7 @@ export const PROPOSED_GROUPS: PartGroup[] = [
         27,
         28,
         29,
+        3,
         30,
         31,
         32,
@@ -268,15 +204,18 @@ export const PROPOSED_GROUPS: PartGroup[] = [
         37,
         38,
         39,
+        4,
         40,
         41,
         42,
         43,
-        44,
-        45,
-        46,
+        5,
+        6,
+        7,
+        8,
+        9,
       ],
-      premium: [],
+      premium: [44, 45, 46, 48],
     },
   },
   {
@@ -284,57 +223,11 @@ export const PROPOSED_GROUPS: PartGroup[] = [
     label: "Controls",
     viewAngle: { azimuth: 0, elevation: 35 },
     colours: {
-      free: [
-        null,
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
-        21,
-        22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
-        30,
-        31,
-        32,
-        33,
-        34,
-        35,
-        36,
-        37,
-        38,
-        39,
-        40,
-        41,
-        42,
-        43,
-        44,
-        45,
-        46,
+      free: [null],
+      premium: [
+        0, 1, 13, 14, 18, 19, 2, 23, 25, 26, 27, 28, 29, 31, 35, 4, 42, 5, 6, 8,
+        44, 45, 46,
       ],
-      premium: [],
     },
   },
   {
@@ -343,11 +236,11 @@ export const PROPOSED_GROUPS: PartGroup[] = [
     viewAngle: { azimuth: 90, elevation: 60 },
     colours: {
       free: [
-        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
-        20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
-        38, 39, 40, 41, 42, 43, 44, 45, 46,
+        0, 1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 2, 20, 21, 22, 23, 24, 25,
+        26, 27, 28, 29, 3, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 4, 40, 41,
+        42, 43, 5, 6, 7, 8, 9,
       ],
-      premium: [],
+      premium: [44, 45, 46, 47, 48],
     },
   },
   {
@@ -356,11 +249,11 @@ export const PROPOSED_GROUPS: PartGroup[] = [
     viewAngle: { azimuth: 90, elevation: 60 },
     colours: {
       free: [
-        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
-        20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
-        38, 39, 40, 41, 42, 43, 44, 45, 46,
+        0, 1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 2, 20, 21, 22, 23, 24, 25,
+        26, 27, 28, 29, 3, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 4, 40, 41,
+        42, 43, 5, 6, 8, 9,
       ],
-      premium: [],
+      premium: [44, 45, 46, 48],
     },
   },
   {
@@ -369,11 +262,11 @@ export const PROPOSED_GROUPS: PartGroup[] = [
     viewAngle: { azimuth: 90, elevation: 60 },
     colours: {
       free: [
-        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
-        20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
-        38, 39, 40, 41, 42, 43, 44, 45, 46,
+        0, 1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 2, 20, 21, 22, 23, 24, 25,
+        26, 27, 28, 29, 3, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 4, 40, 41,
+        42, 43, 5, 6, 7, 8, 9,
       ],
-      premium: [],
+      premium: [44, 45, 46, 47, 48],
     },
   },
   {
@@ -382,11 +275,11 @@ export const PROPOSED_GROUPS: PartGroup[] = [
     viewAngle: { azimuth: 90, elevation: 60 },
     colours: {
       free: [
-        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
-        20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
-        38, 39, 40, 41, 42, 43, 44, 45, 46,
+        0, 1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 2, 20, 21, 22, 23, 24, 25,
+        26, 27, 28, 29, 3, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 4, 40, 41,
+        42, 43, 5, 6, 7, 8, 9,
       ],
-      premium: [],
+      premium: [44, 45, 46, 47, 48],
     },
   },
   {
@@ -395,11 +288,11 @@ export const PROPOSED_GROUPS: PartGroup[] = [
     viewAngle: { azimuth: 90, elevation: 60 },
     colours: {
       free: [
-        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
-        20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
-        38, 39, 40, 41, 42, 43, 44, 45, 46,
+        0, 1, 10, 12, 13, 14, 15, 16, 17, 18, 19, 2, 20, 21, 22, 23, 26, 27, 28,
+        29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 4, 40, 41, 42, 43, 5, 6, 7,
+        8, 9,
       ],
-      premium: [],
+      premium: [44, 47, 48],
     },
   },
   {
@@ -407,12 +300,8 @@ export const PROPOSED_GROUPS: PartGroup[] = [
     label: "Wheels",
     viewAngle: { azimuth: 30, elevation: 30 },
     colours: {
-      free: [
-        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
-        20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
-        38, 39, 40, 41, 42, 43, 44, 45, 46,
-      ],
-      premium: [],
+      free: [0, 2, 4],
+      premium: [6, 13, 17, 18, 19, 22, 27, 29, 35, 39, 46],
     },
   },
   {
@@ -420,12 +309,8 @@ export const PROPOSED_GROUPS: PartGroup[] = [
     label: "Tyres",
     viewAngle: { azimuth: 30, elevation: 30 },
     colours: {
-      free: [
-        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
-        20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
-        38, 39, 40, 41, 42, 43, 44, 45, 46,
-      ],
-      premium: [],
+      free: [0],
+      premium: [4, 5, 9, 12, 17, 19, 23, 25, 35, 36, 41, 45, 46],
     },
   },
 ];
@@ -441,8 +326,8 @@ export const DEFAULT_SELECTIONS: ColorSelections = {
   "hood-centre": 2,
   "hood-sides": 1,
   engine: 0,
-  pistons: 2,
-  controls: 2,
+  pistons: null,
+  controls: null,
   "panels-inner": 2,
   "panels-outer": 1,
   "bumper-base": 2,
@@ -455,7 +340,7 @@ export const DEFAULT_SELECTIONS: ColorSelections = {
 export interface ColorConfigurationPayload {
   schemaVersion: 1;
   model: "MODE Kart";
-  colors: Record<ColorGroupId, { name: string; hex: string | null }>;
+  colors: Record<ColorGroupId, number | null>;
 }
 
 export function getColour(colourId: number | null): PartColour | undefined {
@@ -474,6 +359,20 @@ export function isPremiumColour(
       colourId!,
     ) ?? false
   );
+}
+
+export function isValidColour(
+  groupId: string,
+  colourId: number | null,
+): boolean {
+  const group = PROPOSED_GROUPS.find((v) => v.id === groupId);
+  if (group) {
+    return [
+      ...(group.colours?.free ?? []),
+      ...(group.colours?.premium ?? []),
+    ].includes(colourId);
+  }
+  return false;
 }
 
 export function getGroupColorHex(
@@ -496,23 +395,18 @@ export function getGroupColorHex(
 export function createConfigurationPayload(
   selections: ColorSelections,
 ): ColorConfigurationPayload {
-  const getSelectedColor = (groupId: ColorGroupId) => {
-    const selectedColour = getColour(selections[groupId]);
-    if (!selectedColour) {
-      throw new Error(`Unknown colour selection for "${groupId}".`);
+  const colors: { [key: string]: number | null } = {};
+  for (let groupId in selections) {
+    if (!isValidColour(groupId, selections[groupId])) {
+      throw `Unknown colour selection for "${groupId}".`;
     }
-
-    return { name: selectedColour.name, hex: selectedColour.hex };
-  };
+    colors[groupId] = selections[groupId];
+  }
 
   return {
     schemaVersion: 1,
     model: "MODE Kart",
-    colors: {
-      wheels: getSelectedColor("wheels"),
-      tyres: getSelectedColor("tyres"),
-      seat: getSelectedColor("seat"),
-    },
+    colors,
   };
 }
 

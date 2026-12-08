@@ -3,11 +3,8 @@
 ## Layout
 - Describe the project.
 - Adjust the viewer camera.
+- Finalise the colour palette.
 - 💻 Display the number of karts created.
-
-## Colours
-- Determine which colours to support for each group.
-- Determine which colours for each group are premium.
 
 ## Submission
 - 💻 Use a CAPTCHA for submission.
@@ -18,3 +15,8 @@
 ## Gallery
 - Display submitted karts in a gallery.
 - Distinguish between submitted and built karts.
+
+## Testing
+- The viewer.
+- The part groups.
+- Exporting data.

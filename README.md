@@ -42,3 +42,17 @@ npm test
 npm run lint
 npm run build
 ```
+
+## Part colour availability
+
+Run the analysis script to see which colours each supplier has for every part
+type in each configured group:
+
+```sh
+npm run analyse:colours
+```
+
+The script maps LDraw steps to `PROPOSED_GROUPS` in order and prints JSON to
+stdout. A colour is listed for a supplier only when that supplier has it for
+every part type in the group. It requires Node.js 22.6 or newer for built-in
+TypeScript type stripping.
