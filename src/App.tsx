@@ -20,7 +20,7 @@ function App() {
 
   const selectColor = (
     groupId: keyof ColorSelections,
-    colorId: number | null,
+    colorId: number | null
   ) => {
     setSelections((current) => ({ ...current, [groupId]: colorId }));
   };
@@ -30,7 +30,7 @@ function App() {
     PROPOSED_GROUPS.forEach((group) => {
       if (group.colours?.free) {
         const randomIndex = Math.floor(
-          Math.random() * group.colours?.free.length,
+          Math.random() * group.colours?.free.length
         );
         randomSelection[group.id] = group.colours?.free[randomIndex];
       }
@@ -46,7 +46,11 @@ function App() {
     <main className="workshop">
       <header className="topbar">
         <a className="brand" href="#" aria-label="MODE Kart Workshop home">
-          <img className="brand-mark" src="../src/assets/flag-slant.svg" alt="" />
+          <img
+            className="brand-mark"
+            src="../src/assets/flag-slant.svg"
+            alt=""
+          />
           <span className="brand-name">MODE KART</span>
         </a>
       </header>
@@ -101,7 +105,15 @@ function App() {
 
             <div className="colour-groups">
               {PROPOSED_GROUPS.map((group, index) => (
-                <KartPartGroup key={group.id} group={group} index={index} showPremium={showPremium} selectedColourId={selections[group.id]} onSelect={(id) => selectColor(group.id, id)} onView={setViewAngle} />
+                <KartPartGroup
+                  key={group.id}
+                  group={group}
+                  index={index}
+                  showPremium={showPremium}
+                  selectedColourId={selections[group.id]}
+                  onSelect={(id) => selectColor(group.id, id)}
+                  onView={setViewAngle}
+                />
               ))}
             </div>
 

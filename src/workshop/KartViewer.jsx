@@ -25,7 +25,7 @@ function getViewPosition(camera, controls, viewAngle) {
   offset.setFromSphericalCoords(
     distance,
     ((90 - viewAngle.elevation) * Math.PI) / 180,
-    (viewAngle.azimuth * Math.PI) / 180,
+    (viewAngle.azimuth * Math.PI) / 180
   );
   return controls.target.clone().add(offset);
 }
@@ -52,7 +52,10 @@ function updateViewTransition(camera, transitionRef, now) {
     return;
   }
 
-  const progress = Math.min((now - transition.startTime) / viewTransitionDuration, 1);
+  const progress = Math.min(
+    (now - transition.startTime) / viewTransitionDuration,
+    1
+  );
   const easedProgress = progress * progress * (3 - 2 * progress);
   camera.position.lerpVectors(transition.from, transition.to, easedProgress);
 
@@ -68,9 +71,7 @@ function getCurrentViewAngle(camera, controls) {
 
   return {
     azimuth: Math.round((Math.atan2(x, z) * 180) / Math.PI),
-    elevation: Math.round(
-      (Math.atan2(y, Math.hypot(x, z)) * 180) / Math.PI,
-    ),
+    elevation: Math.round((Math.atan2(y, Math.hypot(x, z)) * 180) / Math.PI),
   };
 }
 
@@ -82,7 +83,7 @@ function groupForMesh(mesh) {
   while (current) {
     // We use step numbers to group parts.
     const stepNumber = current.userData.buildingStep;
-    
+
     if (stepNumber >= 0) {
       return PROPOSED_GROUPS[stepNumber].id;
     }
@@ -107,7 +108,7 @@ function createColorApplier(model) {
       ? object.material
       : [object.material];
     const instanceMaterials = originalMaterials.map((material) =>
-      material.clone(),
+      material.clone()
     );
     for (const material of instanceMaterials) {
       if (material instanceof MeshStandardMaterial) {
@@ -182,7 +183,7 @@ function KartViewer({ selections, viewAngle, onViewAngleChange }) {
         cameraRef.current,
         controlsRef.current,
         viewAngle,
-        viewTransitionRef,
+        viewTransitionRef
       );
     }
   }, [viewAngle]);
@@ -282,7 +283,7 @@ function KartViewer({ selections, viewAngle, onViewAngleChange }) {
         loader.setPath("");
         loader.setPartsLibraryPath(ldrawLibraryBase);
         const loadedModel = await loader.loadAsync(
-          `${import.meta.env.BASE_URL}kart.ldr`,
+          `${import.meta.env.BASE_URL}kart.ldr`
         );
         if (!active) {
           disposeModel(loadedModel);
@@ -301,7 +302,7 @@ function KartViewer({ selections, viewAngle, onViewAngleChange }) {
         camera.position.set(
           largestDimension * 1.2,
           largestDimension * 0.82,
-          largestDimension * 1.55,
+          largestDimension * 1.55
         );
         camera.far = largestDimension * 24;
         camera.updateProjectionMatrix();
@@ -314,7 +315,7 @@ function KartViewer({ selections, viewAngle, onViewAngleChange }) {
             camera,
             controls,
             viewAngleRef.current,
-            viewTransitionRef,
+            viewTransitionRef
           );
         }
         viewerReady = true;
@@ -353,9 +354,9 @@ function KartViewer({ selections, viewAngle, onViewAngleChange }) {
     };
   }, [loadAttempt]);
 
-    useEffect(() => {
-      colorApplierRef.current?.(selections);
-    }, [selections]);
+  useEffect(() => {
+    colorApplierRef.current?.(selections);
+  }, [selections]);
 
   return (
     <div className="viewer-surface">

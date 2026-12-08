@@ -349,21 +349,21 @@ export function getColour(colourId: number | null): PartColour | undefined {
 
 export function isPremiumColour(
   groupId: string,
-  colourId: number | null,
+  colourId: number | null
 ): boolean {
   if (colourId === null) {
     return false;
   }
   return (
     PROPOSED_GROUPS.find((v) => v.id === groupId)?.colours?.premium.includes(
-      colourId!,
+      colourId!
     ) ?? false
   );
 }
 
 export function isValidColour(
   groupId: string,
-  colourId: number | null,
+  colourId: number | null
 ): boolean {
   const group = PROPOSED_GROUPS.find((v) => v.id === groupId);
   if (group) {
@@ -377,7 +377,7 @@ export function isValidColour(
 
 export function getGroupColorHex(
   groupId: ColorGroupId,
-  selections: ColorSelections,
+  selections: ColorSelections
 ): string | null {
   const selectedColour: number | null = selections[groupId];
   if (selectedColour === null) {
@@ -393,7 +393,7 @@ export function getGroupColorHex(
 }
 
 export function createConfigurationPayload(
-  selections: ColorSelections,
+  selections: ColorSelections
 ): ColorConfigurationPayload {
   const colors: { [key: string]: number | null } = {};
   for (let groupId in selections) {
