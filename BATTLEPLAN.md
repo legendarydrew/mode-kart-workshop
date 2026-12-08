@@ -3,7 +3,6 @@
 ## Layout
 - Describe the project.
 - Adjust the viewer camera.
-- Add the MODE Kart logo.
 - Finalise the colour palette.
 - 💻 Display the number of karts created.
 
@@ -16,3 +15,8 @@
 ## Gallery
 - Display submitted karts in a gallery.
 - Distinguish between submitted and built karts.
+
+## Testing
+- The viewer.
+- The part groups.
+- Exporting data.

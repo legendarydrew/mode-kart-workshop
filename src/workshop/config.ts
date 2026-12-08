@@ -225,8 +225,8 @@ export const PROPOSED_GROUPS: PartGroup[] = [
     colours: {
       free: [null],
       premium: [
-        0, 1, 13, 14, 18, 19, 2, 23, 25, 26, 27, 28, 29, 31, 35, 4, 42,
-        5, 6, 8, 44, 45, 46,
+        0, 1, 13, 14, 18, 19, 2, 23, 25, 26, 27, 28, 29, 31, 35, 4, 42, 5, 6, 8,
+        44, 45, 46,
       ],
     },
   },
@@ -340,7 +340,7 @@ export const DEFAULT_SELECTIONS: ColorSelections = {
 export interface ColorConfigurationPayload {
   schemaVersion: 1;
   model: "MODE Kart";
-  colors: Record<ColorGroupId, { name: string; hex: string | null }>;
+  colors: Record<ColorGroupId, number | null>;
 }
 
 export function getColour(colourId: number | null): PartColour | undefined {
@@ -359,6 +359,20 @@ export function isPremiumColour(
       colourId!,
     ) ?? false
   );
+}
+
+export function isValidColour(
+  groupId: string,
+  colourId: number | null,
+): boolean {
+  const group = PROPOSED_GROUPS.find((v) => v.id === groupId);
+  if (group) {
+    return [
+      ...(group.colours?.free ?? []),
+      ...(group.colours?.premium ?? []),
+    ].includes(colourId);
+  }
+  return false;
 }
 
 export function getGroupColorHex(
@@ -381,23 +395,18 @@ export function getGroupColorHex(
 export function createConfigurationPayload(
   selections: ColorSelections,
 ): ColorConfigurationPayload {
-  const getSelectedColor = (groupId: ColorGroupId) => {
-    const selectedColour = getColour(selections[groupId]);
-    if (!selectedColour) {
-      throw new Error(`Unknown colour selection for "${groupId}".`);
+  const colors: { [key: string]: number | null } = {};
+  for (let groupId in selections) {
+    if (!isValidColour(groupId, selections[groupId])) {
+      throw `Unknown colour selection for "${groupId}".`;
     }
-
-    return { name: selectedColour.name, hex: selectedColour.hex };
-  };
+    colors[groupId] = selections[groupId];
+  }
 
   return {
     schemaVersion: 1,
     model: "MODE Kart",
-    colors: {
-      wheels: getSelectedColor("wheels"),
-      tyres: getSelectedColor("tyres"),
-      seat: getSelectedColor("seat"),
-    },
+    colors,
   };
 }
 
