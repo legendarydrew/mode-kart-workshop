@@ -5,6 +5,8 @@ import {
   DEFAULT_SELECTIONS,
   downloadConfiguration,
   getGroupColorHex,
+  isPremiumColour,
+  isValidColour,
   type ColorSelections,
 } from './config'
 
@@ -14,38 +16,43 @@ afterEach(() => {
 })
 
 describe('configuration payload', () => {
-  it('represents default selections without a shared colour value', () => {
+  it('represents default selections as null colour IDs', () => {
     const selections: ColorSelections = {
       ...DEFAULT_SELECTIONS,
-      wheels: null,
+      body: null,
     }
 
-    expect(getGroupColorHex('wheels', selections)).toBeNull()
-    expect(createConfigurationPayload(selections).colors.wheels).toEqual({
-      name: 'Default',
-      hex: null,
-    })
+    expect(getGroupColorHex('body', selections)).toBeNull()
+    expect(createConfigurationPayload(selections).colors.body).toBeNull()
   })
 
-  it('exports the selected colours with a schema version and model name', () => {
+  it('exports selected colour IDs with the schema version and model name', () => {
     const selections: ColorSelections = {
       ...DEFAULT_SELECTIONS,
-      body: 3,
-      wheels: 7,
+      body: 0,
+      wheels: 6,
     }
 
     expect(createConfigurationPayload(selections)).toEqual({
       schemaVersion: 1,
       model: 'MODE Kart',
       colors: {
-        wheels: { name: 'Coral', hex: '#FE6868' },
-        tyres: { name: 'Black', hex: '#323232' },
-        seat: { name: 'Black', hex: '#323232' },
+        ...DEFAULT_SELECTIONS,
+        body: 0,
+        wheels: 6,
       },
     })
   })
 
-  it('rejects unknown color selections instead of exporting a fallback', () => {
+  it('identifies valid and premium colours for each group', () => {
+    expect(isValidColour('wheels', 4)).toBe(true)
+    expect(isValidColour('wheels', 7)).toBe(false)
+    expect(isPremiumColour('body', 0)).toBe(true)
+    expect(isPremiumColour('wheels', 4)).toBe(false)
+    expect(isValidColour('unknown-group', 0)).toBe(false)
+  })
+
+  it('rejects unknown colour selections instead of exporting a fallback', () => {
     const invalidSelections = {
       ...DEFAULT_SELECTIONS,
       wheels: -99,
@@ -59,7 +66,7 @@ describe('configuration payload', () => {
     )
   })
 
-  it('downloads the versioned payload as a JSON file', async () => {
+  it('downloads the versioned payload as a JSON file and revokes its object URL', () => {
     const createObjectURL = vi.fn((_blob: Blob) => 'blob:mode-kart')
     const revokeObjectURL = vi.fn()
     let downloadName = ''

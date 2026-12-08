@@ -276,7 +276,7 @@
 
 }
 
-.selected-color {
+.selected-colour {
   @apply text-muted ml-auto text-xs font-semibold;
 }
 
@@ -348,6 +348,10 @@
 
 .page-footer {
   @apply text-center md:text-right text-xs text-muted py-6;
+}
+
+.premium-flag {
+  @apply inline-block bg-green-700 text-white font-semibold px-1.5 mr-1;
 }
 
 @media (max-width: 1050px) {

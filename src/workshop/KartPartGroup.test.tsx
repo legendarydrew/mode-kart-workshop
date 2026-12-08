@@ -21,13 +21,13 @@ describe("KartPartGroup", () => {
         showPremium={true}
         onView={vi.fn()}
         onSelect={vi.fn()}
-      />,
+      />
     );
 
     expect(container.querySelector(".group-number")).toHaveTextContent("10");
     expect(container.querySelector(".brand-text")).toHaveTextContent("Body");
-    expect(container.querySelector(".selected-color")).toHaveTextContent(
-      "White",
+    expect(container.querySelector(".selected-colour")).toHaveTextContent(
+      "White"
     );
   });
 
@@ -40,17 +40,17 @@ describe("KartPartGroup", () => {
         showPremium={false}
         onView={vi.fn()}
         onSelect={vi.fn()}
-      />,
+      />
     );
 
     expect(
-      screen.getByRole("button", { name: "Body: Default" }),
+      screen.getByRole("button", { name: "Body: Default" })
     ).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Body: Black" }),
+      screen.queryByRole("button", { name: "Body: Black" })
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Body: Light Grey" }),
+      screen.queryByRole("button", { name: "Body: Light Grey" })
     ).not.toBeInTheDocument();
   });
 
@@ -63,7 +63,7 @@ describe("KartPartGroup", () => {
         showPremium={true}
         onView={vi.fn()}
         onSelect={vi.fn()}
-      />,
+      />
     );
 
     const black = screen.getByRole("button", { name: "Body: Black" });
@@ -83,14 +83,14 @@ describe("KartPartGroup", () => {
         showPremium={false}
         onView={vi.fn()}
         onSelect={vi.fn()}
-      />,
+      />
     );
 
     const black = screen.getByRole("button", { name: "Body: Black" });
 
     expect(black).toHaveAttribute("aria-pressed", "true");
     expect(black).toContainHTML(
-      '<span class="swatch-check" aria-hidden="true">✓</span>',
+      '<span class="swatch-check" aria-hidden="true">✓</span>'
     );
     expect(screen.getByText("Black")).toBeInTheDocument();
     expect(screen.getByText("$")).toBeInTheDocument();
@@ -107,11 +107,11 @@ describe("KartPartGroup", () => {
         showPremium={true}
         onView={onView}
         onSelect={vi.fn()}
-      />,
+      />
     );
 
     fireEvent.click(
-      screen.getByRole("button", { name: "View Body parts in model" }),
+      screen.getByRole("button", { name: "View Body parts in model" })
     );
 
     expect(onView).toHaveBeenCalledWith(bodyGroup.viewAngle);
@@ -128,7 +128,7 @@ describe("KartPartGroup", () => {
         showPremium={true}
         onView={vi.fn()}
         onSelect={onSelect}
-      />,
+      />
     );
 
     fireEvent.click(screen.getByRole("button", { name: "Body: Black" }));
@@ -147,7 +147,7 @@ describe("KartPartGroup", () => {
         showPremium={true}
         onView={vi.fn()}
         onSelect={vi.fn()}
-      />,
+      />
     );
 
     const black = COLOUR_LIST.find(({ id }) => id === 0)!;

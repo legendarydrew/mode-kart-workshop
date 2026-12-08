@@ -49,7 +49,7 @@ export const KartPartGroup: React.FC<Props> = ({
           {String(index + 1).padStart(2, "0")}
         </span>
         <span className="brand-text">{group.label}</span>
-        <span className="selected-color">
+        <span className="selected-colour">
           {colour && (
             <>
               {isPremiumColour(group.id, colour?.id) && (
@@ -72,37 +72,37 @@ export const KartPartGroup: React.FC<Props> = ({
       </legend>
       <div className="swatches">
         {COLOUR_LIST.filter(({ id }) => shouldShowSwatch(id)).map((colour) => (
-          <button
-            key={colour.id}
-            aria-label={`${group.label}: ${colour.name}`}
-            aria-pressed={isSelected(colour.id)}
+            <button
+              key={colour.id}
+              aria-label={`${group.label}: ${colour.name}`}
+              aria-pressed={isSelected(colour.id)}
             className={colour.id === null ? "swatch swatch--default" : "swatch"}
-            style={
-              colour.hex
-                ? ({
-                    "--swatch-color": colour.hex,
-                    "--swatch-check-colour": getContrastTextColor(colour.hex),
-                  } as CSSProperties)
-                : undefined
-            }
-            title={
-              colour.name +
-              (isPremiumColour(group.id, colour.id) ? " [Premium]" : "")
-            }
-            type="button"
-            onClick={() => onSelect(colour.id)}
-          >
-            {isSelected(colour.id) ? (
-              <span className="swatch-check" aria-hidden="true">
-                ✓
-              </span>
-            ) : (
-              isPremiumColour(group.id, colour.id) && (
-                <span className="swatch-premium">$</span>
-              )
-            )}
-          </button>
-        ))}
+              style={
+                colour.hex
+                  ? ({
+                      "--swatch-color": colour.hex,
+                      "--swatch-check-colour": getContrastTextColor(colour.hex),
+                    } as CSSProperties)
+                  : undefined
+              }
+              title={
+                colour.name +
+                (isPremiumColour(group.id, colour.id) ? " [Premium]" : "")
+              }
+              type="button"
+              onClick={() => onSelect(colour.id)}
+            >
+              {isSelected(colour.id) ? (
+                <span className="swatch-check" aria-hidden="true">
+                  ✓
+                </span>
+              ) : (
+                isPremiumColour(group.id, colour.id) && (
+                  <span className="swatch-premium">$</span>
+                )
+              )}
+            </button>
+          ))}
       </div>
     </fieldset>
   );
