@@ -1,16 +1,14 @@
-import { useState, type CSSProperties } from "react";
+import { useState } from "react";
 import "./App.css";
 import {
-  COLOUR_LIST,
   DEFAULT_SELECTIONS,
   downloadConfiguration,
-  getContrastTextColor,
-  isPremiumColour,
   PROPOSED_GROUPS,
   type ColorSelections,
   type GroupViewAngle,
 } from "./workshop/config";
 import KartViewer from "./workshop/KartViewer.jsx";
+import { KartPartGroup } from "./workshop/KartPartGroup.js";
 
 function App() {
   const [selections, setSelections] =
@@ -25,10 +23,6 @@ function App() {
     colorId: number | null,
   ) => {
     setSelections((current) => ({ ...current, [groupId]: colorId }));
-  };
-
-  const isSelected = (groupId: string, colourId: number | null): boolean => {
-    return selections[groupId] === colourId;
   };
 
   const randomizeSelections = (): void => {
@@ -106,90 +100,9 @@ function App() {
             </div>
 
             <div className="colour-groups">
-              {PROPOSED_GROUPS.map((group, index) => {
-                const selectedColor = COLOUR_LIST.find(
-                  (v) => v.id === selections[group.id],
-                );
-
-                return (
-                  <fieldset className="colour-group" key={group.id}>
-                    <legend>
-                      <span className="group-number">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span className="brand-text">{group.label}</span>
-                      <span className="selected-color">
-                        {selectedColor && (
-                          <>
-                            {isPremiumColour(group.id, selectedColor?.id) && (
-                              <span className="inline-block bg-green-700 text-white font-semibold px-1.5 mr-1">$</span>
-                            )}
-                            {selectedColor?.name}
-                          </>
-                        )}
-                      </span>
-                      <button
-                        className="button small border"
-                        type="button"
-                        aria-label={`View ${group.label} parts in model`}
-                        onClick={() => setViewAngle({ ...group.viewAngle })}
-                      >
-                        View
-                      </button>
-                    </legend>
-                    <div className="swatches">
-                      {COLOUR_LIST.filter(
-                        ({ id }) =>
-                          [
-                            ...(group.colours?.free ?? []),
-                            ...(group.colours?.premium ?? []),
-                          ].includes(id) &&
-                          (isPremiumColour(group.id, id) ? showPremium || isSelected(group.id, id) : true ||
-                            isSelected(group.id, id)),
-                      ).map((colour) => (
-                        <button
-                          key={colour.id}
-                          aria-label={`${group.label}: ${colour.name}`}
-                          aria-pressed={isSelected(group.id, colour.id)}
-                          className={
-                            colour.id === null
-                              ? "swatch swatch--default"
-                              : "swatch"
-                          }
-                          style={
-                            colour.hex
-                              ? ({
-                                  "--swatch-color": colour.hex,
-                                  "--swatch-check-colour": getContrastTextColor(
-                                    colour.hex,
-                                  ),
-                                } as CSSProperties)
-                              : undefined
-                          }
-                          title={
-                            colour.name +
-                            (isPremiumColour(group.id, colour.id)
-                              ? " [Premium]"
-                              : "")
-                          }
-                          type="button"
-                          onClick={() => selectColor(group.id, colour.id)}
-                        >
-                          {isSelected(group.id, colour.id) ? (
-                            <span className="swatch-check" aria-hidden="true">
-                              ✓
-                            </span>
-                          ) : (
-                            isPremiumColour(group.id, colour.id) && (
-                              <span className="swatch-premium">$</span>
-                            )
-                          )}
-                        </button>
-                      ))}
-                    </div>
-                  </fieldset>
-                );
-              })}
+              {PROPOSED_GROUPS.map((group, index) => (
+                <KartPartGroup key={group.id} group={group} index={index} showPremium={showPremium} selectedColourId={selections[group.id]} onSelect={(id) => selectColor(group.id, id)} onView={setViewAngle} />
+              ))}
             </div>
 
             <div className="controls-footer">
