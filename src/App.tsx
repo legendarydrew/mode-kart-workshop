@@ -52,9 +52,7 @@ function App() {
     <main className="workshop">
       <header className="topbar">
         <a className="brand" href="#" aria-label="MODE Kart Workshop home">
-          <span className="brand-mark" aria-hidden="true">
-            M
-          </span>
+          <img className="brand-mark" src="../src/assets/flag-slant.svg" alt="" />
           <span className="brand-name">MODE KART</span>
         </a>
       </header>

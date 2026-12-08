@@ -16,24 +16,11 @@
 }
 
 .brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--ink);
-  text-decoration: none;
+  @apply text-ink inline-flex items-center gap-1 no-underline;
 }
 
 .brand-mark {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  background: var(--ink);
-  color: white;
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: -2px;
-  @apply skew-x-(--skew);
+  @apply size-16;
 }
 
 .brand-name {
