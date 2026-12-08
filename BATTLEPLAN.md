@@ -15,8 +15,3 @@
 ## Gallery
 - Display submitted karts in a gallery.
 - Distinguish between submitted and built karts.
-
-## Testing
-- The viewer.
-- The part groups.
-- Exporting data.
